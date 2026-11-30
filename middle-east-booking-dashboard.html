@@ -321,10 +321,11 @@ const FALLBACK_DATA = {
     ]
   },
   "HGR72650W": {
-    total: { alloc:200, aej:397, aek:503, oth:0 },
+    total: { alloc:350, aej:397, aek:503, oth:0 },
     ports: [
       { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",113,null,null], ["AEKLF&AEASJ",null,125,null]] },
-      { pol:"CNNAS", alloc:100.0, aA:50.0, aK:50.0, rows:[["AEJEA",284,null,null], ["AEKLF&AEASJ",null,378,null]] }
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",284,null,null], ["AEKLF&AEASJ",null,378,null]] },
+      { pol:"CNSHK", alloc:50.0, aA:25.0, aK:25.0, rows:[] }
     ]
   },
   "XPBL2648W": {
@@ -343,7 +344,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-11-30 15:03", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-11-30 15:53", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -417,10 +418,11 @@ let FALLBACK_FIRST = {
     ]
   },
   "HGR72650W": {
-    total: { alloc:200, aej:397, aek:503, oth:0 },
+    total: { alloc:300, aej:397, aek:503, oth:0 },
     ports: [
       { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",113,null,null], ["AEKLF&AEASJ",null,125,null]] },
-      { pol:"CNNAS", alloc:100.0, aA:50.0, aK:50.0, rows:[["AEJEA",284,null,null], ["AEKLF&AEASJ",null,378,null]] }
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",284,null,null], ["AEKLF&AEASJ",null,378,null]] },
+      { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "XPBL2648W": {
