@@ -313,33 +313,33 @@ const FALLBACK_DATA = {
     ]
   },
   "H7282649W": {
-    total: { alloc:1520, aej:800, aek:1023, oth:0 },
+    total: { alloc:1520, aej:817, aek:1053, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",353,null,null], ["AEKLF&AEASJ",null,591,null]] },
-      { pol:"CNSHK", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",437,null,null], ["AEKLF&AEASJ",null,432,null]] },
+      { pol:"CNNGB", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",364,null,null], ["AEKLF&AEASJ",null,602,null]] },
+      { pol:"CNSHK", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",443,null,null], ["AEKLF&AEASJ",null,451,null]] },
       { pol:"CNSWA", alloc:30.0, aA:15.0, aK:15.0, rows:[["AEJEA",10,null,null]] }
     ]
   },
   "HGR72650W": {
-    total: { alloc:390, aej:411, aek:571, oth:0 },
+    total: { alloc:390, aej:404, aek:587, oth:0 },
     ports: [
       { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",113,null,null], ["AEKLF&AEASJ",null,156,null]] },
-      { pol:"CNNAS", alloc:240.0, aA:120.0, aK:120.0, rows:[["AEJEA",298,null,null], ["AEKLF&AEASJ",null,415,null]] },
+      { pol:"CNNAS", alloc:240.0, aA:120.0, aK:120.0, rows:[["AEJEA",291,null,null], ["AEKLF&AEASJ",null,431,null]] },
       { pol:"CNSHK", alloc:50.0, aA:25.0, aK:25.0, rows:[] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:5640, aej:1695, aek:2164, oth:0 },
+    total: { alloc:5640, aej:1705, aek:2200, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",570,null,null], ["AEKLF&AEASJ",null,838,null]] },
+      { pol:"CNTAO", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",570,null,null], ["AEKLF&AEASJ",null,812,null]] },
       { pol:"CNSHA", alloc:"omit", aA:"omit", aK:"omit", rows:[["AEJEA",303,null,null], ["AEKLF&AEASJ",null,313,null]] },
       { pol:"CNNGB", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",23,null,null], ["AEKLF&AEASJ",null,41,null]] },
-      { pol:"CNSHK", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",28,null,null], ["AEKLF&AEASJ",null,82,null]] },
-      { pol:"CNNAS", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",427,null,null], ["AEKLF&AEASJ",null,483,null]] },
-      { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",159,null,null], ["AEKLF&AEASJ",null,252,null]] },
+      { pol:"CNSHK", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",24,null,null], ["AEKLF&AEASJ",null,81,null]] },
+      { pol:"CNNAS", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",422,null,null], ["AEKLF&AEASJ",null,510,null]] },
+      { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",176,null,null], ["AEKLF&AEASJ",null,252,null]] },
       { pol:"CNSWA", alloc:50.0, aA:25.0, aK:25.0, rows:[] },
-      { pol:"VNHPH", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",102,null,null], ["AEKLF&AEASJ",null,24,null]] },
-      { pol:"TW", alloc:250.0, aA:125.0, aK:125.0, rows:[["AEJEA",10,null,null], ["AEKLF&AEASJ",null,79,null]] },
+      { pol:"VNHPH", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",102,null,null], ["AEKLF&AEASJ",null,54,null]] },
+      { pol:"TW", alloc:250.0, aA:125.0, aK:125.0, rows:[["AEJEA",12,null,null], ["AEKLF&AEASJ",null,85,null]] },
       { pol:"TH", alloc:400.0, aA:200.0, aK:200.0, rows:[["AEJEA",73,null,null], ["AEKLF&AEASJ",null,52,null]] }
     ]
   },
@@ -350,7 +350,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-01 12:05", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-01 15:05", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -416,25 +416,25 @@ let FALLBACK_FIRST = {
     ]
   },
   "H7282649W": {
-    total: { alloc:1490, aej:790, aek:1023, oth:0 },
+    total: { alloc:1490, aej:807, aek:1053, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",353,null,null], ["AEKLF&AEASJ",null,591,null]] },
-      { pol:"CNSHK", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",437,null,null], ["AEKLF&AEASJ",null,432,null]] },
+      { pol:"CNNGB", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",364,null,null], ["AEKLF&AEASJ",null,602,null]] },
+      { pol:"CNSHK", alloc:745.0, aA:365.0, aK:380.0, rows:[["AEJEA",443,null,null], ["AEKLF&AEASJ",null,451,null]] },
       { pol:"CNSWA", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "HGR72650W": {
-    total: { alloc:340, aej:411, aek:571, oth:0 },
+    total: { alloc:340, aej:404, aek:587, oth:0 },
     ports: [
       { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[["AEJEA",113,null,null], ["AEKLF&AEASJ",null,156,null]] },
-      { pol:"CNNAS", alloc:240.0, aA:120.0, aK:120.0, rows:[["AEJEA",298,null,null], ["AEKLF&AEASJ",null,415,null]] },
+      { pol:"CNNAS", alloc:240.0, aA:120.0, aK:120.0, rows:[["AEJEA",291,null,null], ["AEKLF&AEASJ",null,431,null]] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:1160, aej:445, aek:738, oth:0 },
+    total: { alloc:1160, aej:445, aek:712, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",445,null,null], ["AEKLF&AEASJ",null,738,null]] },
+      { pol:"CNTAO", alloc:1160.0, aA:580.0, aK:580.0, rows:[["AEJEA",445,null,null], ["AEKLF&AEASJ",null,712,null]] },
       { pol:"CNSHA", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
