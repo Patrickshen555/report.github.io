@@ -296,7 +296,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-02 15:40", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-02 15:41", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -371,7 +371,7 @@ function setViewMode(m){
 }
 
 const C_AEJ="#0085AD", C_AEK="#8CC63F", C_OTH="#AEBFC9", C_ALLOC="#D5DEE4";
-let curV="XPBL2640W/E", pieCharts=[];
+let curV=Object.keys(VIEW_ALL)[0]||"", pieCharts=[];   // 默认选中数据中第一个航次（不再硬编码，避免默认航次被隐藏后选中空值）
 
 /* ============================ 中英文文案 ============================ */
 let LANG="zh";
