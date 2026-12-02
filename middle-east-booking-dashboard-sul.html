@@ -276,7 +276,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-02 15:41", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-02 15:42", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -387,7 +387,7 @@ function sortedPorts(v){
   });
 }
 function voyKey(v){ return v.replace("/","").slice(0,8); }
-// 展示用航次名：去掉航向后缀（如 XPBL2640W/E → XPBL2640W）
+// 展示用航次名：去掉航向后缀（如 GLBN2645W/E → GLBN2645W）
 function dispV(v){ const i=(v||"").indexOf("/"); return i>0?v.slice(0,i):v; }
 function fmtMD(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
 function isoWeekNum(d){
@@ -462,7 +462,7 @@ function renderOverview(){
   };
 
   let html=`<thead><tr><th>WK</th><th>Voyage / port</th><th>ALLOCATION</th><th>Booking<span class="th-sub">% of Alloc</span></th>${polCols.map(pol=>`<th>${pol}</th>`).join("")}</tr></thead><tbody>`;
-  // 周窗口：默认「上周 ~ 后两周」；若仍有窗口外的航次（如已开航的 XPBL2640W / WK43），自动向外扩展，
+  // 周窗口：默认「上周 ~ 后两周」；若仍有窗口外的航次（已开航/未来航次），自动向外扩展，
   // 保证 Excel 里登记的所有航次都能在船期表中看到（固定显示，不因时间推移而消失）
   const vesselWks=[];
   Object.keys(DATA).forEach(v=>{ const inf=wkMap[voyKey(v)]; if(inf&&typeof inf.wk==="number") vesselWks.push(inf.wk); });
