@@ -294,9 +294,46 @@ const FALLBACK_DATA = {
       { pol:"TW", alloc:250.0, aA:125.0, aK:125.0, rows:[["AEJEA",20,null,null], ["AEKLF&AEASJ",null,109,null]] },
       { pol:"TH", alloc:400.0, aA:200.0, aK:200.0, rows:[["AEJEA",107,null,null], ["AEKLF&AEASJ",null,41,null]] }
     ]
+  },
+  "CAKB2648W": {
+    total: { alloc:200, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
+    ]
+  },
+  "ALQM2648W": {
+    total: { alloc:350, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:350.0, aA:175.0, aK:175.0, rows:[] }
+    ]
+  },
+  "HGR72651W": {
+    total: { alloc:920, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[] },
+      { pol:"CNSHK", alloc:820.0, aA:410.0, aK:410.0, rows:[] }
+    ]
+  },
+  "DDKK2652W": {
+    total: { alloc:400, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"MYPKG", alloc:400.0, aA:200.0, aK:200.0, rows:[] }
+    ]
+  },
+  "GLBN2651W": {
+    total: { alloc:990, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNSHA", alloc:990.0, aA:495.0, aK:495.0, rows:[] }
+    ]
+  },
+  "MDZZ2644S": {
+    total: { alloc:100, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[] }
+    ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-04 15:03", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-04 16:33", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -342,6 +379,43 @@ let FALLBACK_FIRST = {
       { pol:"VNHPH", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"TW", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"TH", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "CAKB2648W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "ALQM2648W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "HGR72651W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "DDKK2652W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"MYPKG", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "GLBN2651W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNSHA", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "MDZZ2644S": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
 };;
