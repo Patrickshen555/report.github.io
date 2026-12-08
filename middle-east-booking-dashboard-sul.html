@@ -293,9 +293,15 @@ const FALLBACK_DATA = {
       { pol:"CNXGG", alloc:50.0, aA:0.0, aK:50.0, rows:[] },
       { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[] }
     ]
+  },
+  "JFBH2649W": {
+    total: { alloc:12, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[] }
+    ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-07 15:05", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-08 08:47", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -340,6 +346,12 @@ let FALLBACK_FIRST = {
     ports: [
       { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "JFBH2649W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
 };;
