@@ -259,20 +259,20 @@ const FALLBACK_DATA = {
     ]
   },
   "H7282649W": {
-    total: { alloc:180, aej:122, aek:165, oth:0 },
+    total: { alloc:180, aej:125, aek:165, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null], ["AEKLF&AEASJ",null,90,null]] },
-      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",100,null,null], ["AEKLF&AEASJ",null,75,null]] }
+      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",103,null,null], ["AEKLF&AEASJ",null,75,null]] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:800, aej:273, aek:432, oth:0 },
+    total: { alloc:800, aej:277, aek:454, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",75,null,null], ["AEKLF&AEASJ",null,137,null]] },
+      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",74,null,null], ["AEKLF&AEASJ",null,154,null]] },
       { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",33,null,null], ["AEKLF&AEASJ",null,45,null]] },
       { pol:"CNSHK", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
-      { pol:"CNNAS", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",60,null,null], ["AEKLF&AEASJ",null,49,null]] },
-      { pol:"CNXGG", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",105,null,null], ["AEKLF&AEASJ",null,201,null]] }
+      { pol:"CNNAS", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",60,null,null], ["AEKLF&AEASJ",null,45,null]] },
+      { pol:"CNXGG", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",110,null,null], ["AEKLF&AEASJ",null,210,null]] }
     ]
   },
   "HGR72651W": {
@@ -299,9 +299,29 @@ const FALLBACK_DATA = {
     ports: [
       { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",8,null,null], ["AEKLF&AEASJ",null,6,null]] }
     ]
+  },
+  "SDHQ2649W": {
+    total: { alloc:350, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
+    ]
+  },
+  "ZGNC2653W": {
+    total: { alloc:350, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
+    ]
+  },
+  "ZYHS2644W": {
+    total: { alloc:150, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
+    ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-08 15:02", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-09 09:13", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -313,16 +333,16 @@ let FALLBACK_FIRST = {
     ]
   },
   "H7282649W": {
-    total: { alloc:180, aej:122, aek:165, oth:0 },
+    total: { alloc:180, aej:125, aek:165, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null], ["AEKLF&AEASJ",null,90,null]] },
-      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",100,null,null], ["AEKLF&AEASJ",null,75,null]] }
+      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",103,null,null], ["AEKLF&AEASJ",null,75,null]] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:300, aej:88, aek:152, oth:0 },
+    total: { alloc:300, aej:87, aek:169, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",55,null,null], ["AEKLF&AEASJ",null,107,null]] },
+      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null], ["AEKLF&AEASJ",null,124,null]] },
       { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",33,null,null], ["AEKLF&AEASJ",null,45,null]] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] },
@@ -352,6 +372,26 @@ let FALLBACK_FIRST = {
     total: { alloc:12, aej:8, aek:6, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",8,null,null], ["AEKLF&AEASJ",null,6,null]] }
+    ]
+  },
+  "SDHQ2649W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "ZGNC2653W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "ZYHS2644W": {
+    total: { alloc:0, aej:0, aek:0, oth:0 },
+    ports: [
+      { pol:"CNSHA", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
 };;
