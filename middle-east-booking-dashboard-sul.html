@@ -288,10 +288,10 @@ const FALLBACK_DATA = {
     ]
   },
   "MDZZ2646S": {
-    total: { alloc:150, aej:0, aek:0, oth:0 },
+    total: { alloc:100, aej:0, aek:0, oth:0 },
     ports: [
       { pol:"CNXGG", alloc:50.0, aA:0.0, aK:50.0, rows:[] },
-      { pol:"CNXMN", alloc:100, aA:50, aK:50, rows:[] }
+      { pol:"CNXMN", alloc:50.0, aA:0.0, aK:50.0, rows:[] }
     ]
   },
   "JFBH2649W": {
@@ -327,7 +327,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-10 09:16", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-10 10:50", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -712,18 +712,25 @@ function renderTable(){
   const aTxt=v=>v==null?"":(v==="omit"?"Omit":Math.round(v).toLocaleString());
   ports.forEach(p=>{
     const s=sumPort(p);
-    html+=`<tr class="pol-row"><td>${p.pol}</td><td>${typeof p.alloc==="number"?p.alloc.toLocaleString():(p.alloc||"")}</td><td>${s.aej||""}</td><td>${s.aek||""}</td><td>${s.oth||""}</td></tr>`;
-    // Allocation 明细下放到 DEL 行：AEJEA 行显示 AEJEA Alloc；AEKLF/AEASJ 公用 Alloc 合并单元格
+    html+=`<tr class="pol-row"><td>${p.pol}</td><td></td><td>${s.aej||""}</td><td>${s.aek||""}</td><td>${s.oth||""}</td></tr>`;
+    // Allocation 明细下放到 DEL 行：AEJEA 行显示 AEJEA Alloc；AEKLF/AEASJ/AEKLF&AEASJ 公用 Alloc 合并单元格
+    // 2026-12-10 用户修正：POL 行不再显示合并 Allocation（aA+aK 相加无业务含义），只在 DEL 行按列显示
     // 行序调整：AEJEA 在前，AEKLF/AEASJ 相邻（保证公用 Alloc 合并单元格不错位），其余在后
-    const dOrder=d=>d==="AEJEA"?0:(d==="AEKLF"||d==="AEASJ")?1:2;
+    const dOrder=d=>d==="AEJEA"?0:(d==="AEKLF"||d==="AEASJ"||d==="AEKLF&AEASJ")?1:2;
     const vis=p.rows.filter(r=>(r[1]||0)+(r[2]||0)+(r[3]||0)>0)
       .sort((a,b)=>dOrder(a[0])-dOrder(b[0]));
-    const kCount=vis.filter(r=>r[0]==="AEKLF"||r[0]==="AEASJ").length;
+    // 补「有 Allocation 但暂无 Loading」的 DEL 行（否则该行配额不显示，如 ZYHS2644W CNSHA AEJEA 270）
+    const hasA=vis.some(r=>r[0]==="AEJEA"), hasK=vis.some(r=>dOrder(r[0])===1);
+    const extra=[];
+    if(p.aA!=null&&p.aA!==0&&!hasA) extra.push(["AEJEA",null,null,null]);
+    if(p.aK!=null&&p.aK!==0&&!hasK) extra.push(["AEKLF&AEASJ",null,null,null]);
+    const all=[...vis,...extra].sort((a,b)=>dOrder(a[0])-dOrder(b[0]));
+    const kCount=all.filter(r=>dOrder(r[0])===1).length;
     let kMerged=false;
-    vis.forEach(r=>{
+    all.forEach(r=>{
       let allocCell="";
       if(r[0]==="AEJEA") allocCell=`<td>${aTxt(p.aA)}</td>`;
-      else if(r[0]==="AEKLF"||r[0]==="AEASJ"){
+      else if(dOrder(r[0])===1){
         if(kMerged) allocCell="";   // 已被上方合并单元格覆盖
         else { const av=aTxt(p.aK); allocCell=`<td rowspan="${kCount}" class="amerge">${av==="Omit"?'<span class="omit-txt">Omit</span>':av}</td>`; kMerged=true; }
       }
