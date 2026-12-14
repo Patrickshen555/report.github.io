@@ -211,7 +211,8 @@
     <h3 id="pieTitle">各口岸 Booking 结构（占比）</h3>
     <div class="legend-inline">
       <span><span class="dot" style="background:#0085AD"></span>AEJEA</span>
-      <span><span class="dot" style="background:#8CC63F"></span>AEKLF&amp;AEASJ</span>
+      <span><span class="dot" style="background:#8CC63F"></span>AEKLF</span>
+      <span><span class="dot" style="background:#F2A93B"></span>AEASJ</span>
       <span><span class="dot" style="background:#AEBFC9"></span>Others (AE*&amp;SADMM)</span>
     </div>
     <div class="pie-grid" id="pieGrid"></div>
@@ -241,7 +242,7 @@
 /* ============================================================
    数据区：新增船时在此按下方格式添加一段即可
    （Tab / 总览卡片 / KPI / 图表 / 明细表 全部自动生成）
-   格式：rows 每行 = [DEL, AEJEA, AEKLF&AEASJ, Others]
+   格式：rows 每行 = [DEL, AEJEA, AEKLF, AEASJ, Others]（旧 4 元格式加载时自动归一化）
          alloc 为该 POL 的 Allocation；无则填 null；omit 填 "omit"
    示例（留空模板）：
    "XXXXnnnnW/E": {
@@ -253,192 +254,202 @@
    ============================================================ */
 const FALLBACK_DATA = {
   "CMSR2648W": {
-    total: { alloc:300, aej:54, aek:28, oth:0 },
+    total: { alloc:300, aej:54, aek:28, asj:0, oth:0 },
     ports: [
       { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null], ["AEKLF&AEASJ",null,28,null]] }
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null,null], ["AEKLF&AEASJ",null,28,null,null]] }
     ]
   },
   "H7282649W": {
-    total: { alloc:180, aej:114, aek:153, oth:0 },
+    total: { alloc:180, aej:114, aek:117, asj:36, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null], ["AEKLF&AEASJ",null,90,null]] },
-      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",92,null,null], ["AEKLF&AEASJ",null,63,null]] }
+      { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null,null], ["AEKLF&AEASJ",null,72,18,null]] },
+      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",92,null,null,null], ["AEKLF&AEASJ",null,45,18,null]] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:800, aej:298, aek:447, oth:0 },
+    total: { alloc:800, aej:298, aek:391, asj:56, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",98,null,null], ["AEKLF&AEASJ",null,139,null]] },
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",95,null,null], ["AEKLF&AEASJ",null,107,null]] },
+      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",98,null,null,null], ["AEKLF&AEASJ",null,121,18,null]] },
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",95,null,null,null], ["AEKLF&AEASJ",null,95,12,null]] },
       { pol:"CNSHK", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
       { pol:"CNNAS", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
-      { pol:"CNXGG", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",105,null,null], ["AEKLF&AEASJ",null,201,null]] }
+      { pol:"CNXGG", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",105,null,null,null], ["AEKLF&AEASJ",null,175,26,null]] }
     ]
   },
   "HGR72651W": {
-    total: { alloc:110, aej:0, aek:0, oth:0 },
+    total: { alloc:110, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNSHK", alloc:110.0, aA:55.0, aK:55.0, rows:[] }
     ]
   },
   "GLBN2651W": {
-    total: { alloc:100, aej:0, aek:0, oth:0 },
+    total: { alloc:100, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNSHK", alloc:100.0, aA:50.0, aK:50.0, rows:[] }
     ]
   },
   "KTMN2645S": {
-    total: { alloc:50, aej:0, aek:0, oth:0 },
+    total: { alloc:50, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNXGG", alloc:50.0, aA:0.0, aK:50.0, rows:[] }
     ]
   },
   "MDZZ2646S": {
-    total: { alloc:100, aej:0, aek:0, oth:0 },
+    total: { alloc:100, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNXGG", alloc:50.0, aA:0.0, aK:50.0, rows:[] },
       { pol:"CNXMN", alloc:50.0, aA:0.0, aK:50.0, rows:[] }
     ]
   },
   "JFBH2649W": {
-    total: { alloc:12, aej:6, aek:6, oth:0 },
+    total: { alloc:12, aej:6, aek:6, asj:0, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null], ["AEKLF&AEASJ",null,6,null]] }
+      { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null,null], ["AEKLF&AEASJ",null,6,null,null]] }
     ]
   },
   "SDHQ2649W": {
-    total: { alloc:350, aej:55, aek:51, oth:0 },
+    total: { alloc:350, aej:55, aek:38, asj:13, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null], ["AEKLF&AEASJ",null,51,null]] },
-      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",1,null,null]] }
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null,null], ["AEKLF&AEASJ",null,38,13,null]] },
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",1,null,null,null]] }
     ]
   },
   "ZGNC2653W": {
-    total: { alloc:350, aej:0, aek:0, oth:0 },
+    total: { alloc:350, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
       { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
     ]
   },
   "ZYHS2644W": {
-    total: { alloc:150, aej:67, aek:48, oth:0 },
+    total: { alloc:150, aej:67, aek:48, asj:0, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",67,null,null], ["AEKLF&AEASJ",null,48,null]] }
+      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",67,null,null,null], ["AEKLF&AEASJ",null,48,null,null]] }
     ]
   },
   "FUYU2651W": {
-    total: { alloc:120, aej:0, aek:0, oth:0 },
+    total: { alloc:120, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNNAS", alloc:120.0, aA:60.0, aK:60.0, rows:[] }
     ]
   },
   "H7382648W": {
-    total: { alloc:500, aej:16, aek:14, oth:0 },
+    total: { alloc:500, aej:16, aek:14, asj:0, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",16,null,null], ["AEKLF&AEASJ",null,14,null]] },
+      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",16,null,null,null], ["AEKLF&AEASJ",null,14,null,null]] },
       { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
       { pol:"CNSHK", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-14 15:03", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-14 17:15", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
 let FALLBACK_FIRST = {
   "CMSR2648W": {
-    total: { alloc:150, aej:54, aek:28, oth:0 },
+    total: { alloc:150, aej:54, aek:28, asj:0, oth:0 },
     ports: [
       { pol:"CNTAO", alloc:null, aA:null, aK:null, rows:[] },
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null], ["AEKLF&AEASJ",null,28,null]] }
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null,null], ["AEKLF&AEASJ",null,28,null,null]] }
     ]
   },
   "H7282649W": {
-    total: { alloc:180, aej:114, aek:153, oth:0 },
+    total: { alloc:180, aej:114, aek:117, asj:36, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null], ["AEKLF&AEASJ",null,90,null]] },
-      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",92,null,null], ["AEKLF&AEASJ",null,63,null]] }
+      { pol:"CNNGB", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",22,null,null,null], ["AEKLF&AEASJ",null,72,18,null]] },
+      { pol:"CNSHK", alloc:90.0, aA:45.0, aK:45.0, rows:[["AEJEA",92,null,null,null], ["AEKLF&AEASJ",null,45,18,null]] }
     ]
   },
   "XPBL2648W": {
-    total: { alloc:300, aej:193, aek:246, oth:0 },
+    total: { alloc:300, aej:193, aek:216, asj:30, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",98,null,null], ["AEKLF&AEASJ",null,139,null]] },
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",95,null,null], ["AEKLF&AEASJ",null,107,null]] },
+      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",98,null,null,null], ["AEKLF&AEASJ",null,121,18,null]] },
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",95,null,null,null], ["AEKLF&AEASJ",null,95,12,null]] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "HGR72651W": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "GLBN2651W": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "KTMN2645S": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "MDZZ2646S": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "JFBH2649W": {
-    total: { alloc:12, aej:6, aek:6, oth:0 },
+    total: { alloc:12, aej:6, aek:6, asj:0, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null], ["AEKLF&AEASJ",null,6,null]] }
+      { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null,null], ["AEKLF&AEASJ",null,6,null,null]] }
     ]
   },
   "SDHQ2649W": {
-    total: { alloc:350, aej:55, aek:51, oth:0 },
+    total: { alloc:350, aej:55, aek:38, asj:13, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null], ["AEKLF&AEASJ",null,51,null]] },
-      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",1,null,null]] }
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",54,null,null,null], ["AEKLF&AEASJ",null,38,13,null]] },
+      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[["AEJEA",1,null,null,null]] }
     ]
   },
   "ZGNC2653W": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "ZYHS2644W": {
-    total: { alloc:150, aej:67, aek:48, oth:0 },
+    total: { alloc:150, aej:67, aek:48, asj:0, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",67,null,null], ["AEKLF&AEASJ",null,48,null]] }
+      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",67,null,null,null], ["AEKLF&AEASJ",null,48,null,null]] }
     ]
   },
   "FUYU2651W": {
-    total: { alloc:0, aej:0, aek:0, oth:0 },
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
       { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "H7382648W": {
-    total: { alloc:150, aej:16, aek:14, oth:0 },
+    total: { alloc:150, aej:16, aek:14, asj:0, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",16,null,null], ["AEKLF&AEASJ",null,14,null]] },
+      { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",16,null,null,null], ["AEKLF&AEASJ",null,14,null,null]] },
       { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
 };;
-const VIEW_ALL   = window.DASHBOARD_BOOKING || FALLBACK_DATA;
-const VIEW_FIRST = window.DASHBOARD_BOOKING_FIRST || FALLBACK_FIRST || null;
+// 2026-12-14 拆列：rows 统一为 5 元 [DEL, AEJEA, AEKLF, AEASJ, Others]；旧 4 元数据自动归一化
+function normRows(d){
+  Object.values(d).forEach(v=>{
+    if(v.total && v.total.asj===undefined) v.total.asj=0;
+    (v.ports||[]).forEach(p=>{
+      p.rows=p.rows.map(r=>r.length>=5?r:[r[0],r[1]||0,r[2]||0,0,r[3]||0]);
+    });
+  });
+  return d;
+}
+const VIEW_ALL   = normRows(window.DASHBOARD_BOOKING || FALLBACK_DATA);
+const VIEW_FIRST = window.DASHBOARD_BOOKING_FIRST ? normRows(window.DASHBOARD_BOOKING_FIRST) : (FALLBACK_FIRST || null);
 let   VIEW_MODE  = "all";      // "all" | "first"
 let   DATA       = VIEW_ALL;   // 所有渲染函数只读 DATA，视角切换时整体重指
 
@@ -446,7 +457,7 @@ let   DATA       = VIEW_ALL;   // 所有渲染函数只读 DATA，视角切换�
 function tsQty(v){
   if(!VIEW_FIRST || !VIEW_FIRST[v]) return 0;
   const ta=VIEW_ALL[v].total, tf=VIEW_FIRST[v].total;
-  return (ta.aej+ta.aek+ta.oth)-(tf.aej+tf.aek+tf.oth);
+  return (ta.aej+ta.aek+(ta.asj||0)+ta.oth)-(tf.aej+tf.aek+(tf.asj||0)+tf.oth);
 }
 function setViewMode(m){
   if(m==="first" && !VIEW_FIRST) return;   // 无头程数据：按钮禁用，切不过去
@@ -462,7 +473,7 @@ function setViewMode(m){
   applyLang();      // 复用整体重绘入口（排船表/KPI/饼图/BSA/明细表全部联动）
 }
 
-const C_AEJ="#0085AD", C_AEK="#8CC63F", C_OTH="#AEBFC9", C_ALLOC="#D5DEE4";
+const C_AEJ="#0085AD", C_AEK="#8CC63F", C_ASJ="#F2A93B", C_OTH="#AEBFC9", C_ALLOC="#D5DEE4";
 let curV=Object.keys(VIEW_ALL)[0]||"", pieCharts=[];   // 默认选中数据中第一个航次（不再硬编码，避免默认航次被隐藏后选中空值）
 
 /* ============================ 中英文文案 ============================ */
@@ -507,7 +518,7 @@ const T={
 };
 const L=()=>T[LANG];   // 注意：不可命名为 t，renderTable / renderKpis 里有同名局部变量 t
 
-function sumPort(p){ let aej=0,aek=0,oth=0; p.rows.forEach(r=>{ aej+=r[1]||0; aek+=r[2]||0; oth+=r[3]||0; }); return {aej,aek,oth,total:aej+aek+oth}; }
+function sumPort(p){ let aej=0,aek=0,asj=0,oth=0; p.rows.forEach(r=>{ aej+=r[1]||0; aek+=r[2]||0; asj+=r[3]||0; oth+=r[4]||0; }); return {aej,aek,asj,oth,total:aej+aek+asj+oth}; }
 function fmt(n){ return n==null?"—":n.toLocaleString(); }
 function pct(n,d){ return d? (n/d*100).toFixed(1)+"%" : "—"; }
 
@@ -565,7 +576,7 @@ function renderOverview(){
   const polCell=(v,pol)=>{
     const p=DATA[v].ports.find(x=>x.pol===pol);
     let aej=0,aek=0;
-    if(p) p.rows.forEach(r=>{ aej+=r[1]||0; aek+=r[2]||0; });
+    if(p) p.rows.forEach(r=>{ aej+=r[1]||0; aek+=(r[2]||0)+(r[3]||0); });
     return `<td class="pcell"><div class="pline r1">${grpVal(aej,p?p.aA:null)}</div><div class="pline r2">${grpVal(aek,p?p.aK:null)}</div></td>`;
   };
 
@@ -590,7 +601,7 @@ function renderOverview(){
       const cls=(typeof alloc==="number"&&alloc)?(qty>=alloc?" full":" short"):"";
       return `<div class="pline ${pos}"><span class="bqty${cls}">${qty.toLocaleString()}</span>${pctPill(qty,alloc)}</div>`;
     };
-    return `<td class="bcell">${line(t.aej||0,aA,"r1")}${line(t.aek||0,aK,"r2")}</td>`;
+    return `<td class="bcell">${line(t.aej||0,aA,"r1")}${line((t.aek||0)+(t.asj||0),aK,"r2")}</td>`;
   };
 
   let html=`<thead><tr><th>WK</th><th>Voyage / port</th><th>ALLOCATION</th><th>Booking<span class="th-sub">% of Alloc</span></th>${polCols.map(pol=>`<th>${pol}</th>`).join("")}</tr></thead><tbody>`;
@@ -667,7 +678,8 @@ function renderKpis(){
   document.getElementById("kpis").innerHTML=`
     <div class="kpi"><div class="label">Allocation</div><div class="value">${fmt(t.alloc)}</div><div class="pct" style="color:#64748b">TEU</div></div>
     <div class="kpi"><div class="label">AEJEA Booking</div><div class="value" style="color:${C_AEJ}">${fmt(t.aej)}</div><div class="pct" style="color:${t.aej>t.alloc?'#dc2626':'#5C9E31'}">${pct(t.aej,t.alloc)} of Allocation</div>${tsNote}</div>
-    <div class="kpi"><div class="label">AEKLF&amp;AEASJ Booking</div><div class="value" style="color:${C_AEK}">${fmt(t.aek)}</div><div class="pct" style="color:#5C9E31">${pct(t.aek,t.alloc)} of Allocation</div>${tsNote}</div>
+    <div class="kpi"><div class="label">AEKLF Booking</div><div class="value" style="color:${C_AEK}">${fmt(t.aek)}</div><div class="pct" style="color:#5C9E31">${pct(t.aek,t.alloc)} of Allocation</div>${tsNote}</div>
+    <div class="kpi"><div class="label">AEASJ Booking</div><div class="value" style="color:${C_ASJ}">${fmt(t.asj||0)}</div><div class="pct" style="color:#5C9E31">${pct(t.asj||0,t.alloc)} of Allocation</div>${tsNote}</div>
     <div class="kpi"><div class="label">Others (AE*&amp;SADMM)</div><div class="value" style="color:#475569">${fmt(t.oth)}</div><div class="pct" style="color:#64748b">${pct(t.oth,t.alloc)} of Allocation</div></div>`;
 }
 
@@ -693,9 +705,9 @@ function renderPies(){
     if(s.total){
       const ch=new Chart(item.querySelector("canvas"),{
         type:"doughnut",
-        data:{ labels:["AEJEA","AEKLF&AEASJ","Others"], datasets:[{
-          data:[s.aej||0,s.aek||0,s.oth||0],
-          backgroundColor:[C_AEJ,C_AEK,C_OTH],
+        data:{ labels:["AEJEA","AEKLF","AEASJ","Others"], datasets:[{
+          data:[s.aej||0,s.aek||0,s.asj||0,s.oth||0],
+          backgroundColor:[C_AEJ,C_AEK,C_ASJ,C_OTH],
           borderWidth:1, borderColor:"#fff"
         }]},
         plugins:[ChartDataLabels],
@@ -738,22 +750,23 @@ function renderAlloc(){
 
 function renderTable(){
   const ports=sortedPorts(curV);
-  let html=`<thead><tr><th>${L().colDel}</th><th>${L().colAlloc}</th><th>AEJEA</th><th>AEKLF&amp;AEASJ</th><th>Others (AE*&amp;SADMM)</th></tr></thead><tbody>`;
+  let html=`<thead><tr><th>${L().colDel}</th><th>${L().colAlloc}</th><th>AEJEA</th><th>AEKLF</th><th>AEASJ</th><th>Others (AE*&amp;SADMM)</th></tr></thead><tbody>`;
   const aTxt=v=>v==null?"":(v==="omit"?"Omit":Math.round(v).toLocaleString());
   ports.forEach(p=>{
     const s=sumPort(p);
-    html+=`<tr class="pol-row"><td>${p.pol}</td><td></td><td>${s.aej||""}</td><td>${s.aek||""}</td><td>${s.oth||""}</td></tr>`;
+    html+=`<tr class="pol-row"><td>${p.pol}</td><td></td><td>${s.aej||""}</td><td>${s.aek||""}</td><td>${s.asj||""}</td><td>${s.oth||""}</td></tr>`;
     // Allocation 明细下放到 DEL 行：AEJEA 行显示 AEJEA Alloc；AEKLF/AEASJ/AEKLF&AEASJ 公用 Alloc 合并单元格
     // 2026-12-10 用户修正：POL 行不再显示合并 Allocation（aA+aK 相加无业务含义），只在 DEL 行按列显示
+    // 2026-12-14 拆列：Booking 按 AEJEA / AEKLF / AEASJ / Others 四列分开显示（Allocation 仍公用 aK）
     // 行序调整：AEJEA 在前，AEKLF/AEASJ 相邻（保证公用 Alloc 合并单元格不错位），其余在后
     const dOrder=d=>d==="AEJEA"?0:(d==="AEKLF"||d==="AEASJ"||d==="AEKLF&AEASJ")?1:2;
-    const vis=p.rows.filter(r=>(r[1]||0)+(r[2]||0)+(r[3]||0)>0)
+    const vis=p.rows.filter(r=>(r[1]||0)+(r[2]||0)+(r[3]||0)+(r[4]||0)>0)
       .sort((a,b)=>dOrder(a[0])-dOrder(b[0]));
     // 补「有 Allocation 但暂无 Loading」的 DEL 行（否则该行配额不显示，如 ZYHS2644W CNSHA AEJEA 270）
     const hasA=vis.some(r=>r[0]==="AEJEA"), hasK=vis.some(r=>dOrder(r[0])===1);
     const extra=[];
-    if(p.aA!=null&&p.aA!==0&&!hasA) extra.push(["AEJEA",null,null,null]);
-    if(p.aK!=null&&p.aK!==0&&!hasK) extra.push(["AEKLF&AEASJ",null,null,null]);
+    if(p.aA!=null&&p.aA!==0&&!hasA) extra.push(["AEJEA",null,null,null,null]);
+    if(p.aK!=null&&p.aK!==0&&!hasK) extra.push(["AEKLF&AEASJ",null,null,null,null]);
     const all=[...vis,...extra].sort((a,b)=>dOrder(a[0])-dOrder(b[0]));
     const kCount=all.filter(r=>dOrder(r[0])===1).length;
     let kMerged=false;
@@ -765,11 +778,11 @@ function renderTable(){
         else { const av=aTxt(p.aK); allocCell=`<td rowspan="${kCount}" class="amerge">${av==="Omit"?'<span class="omit-txt">Omit</span>':av}</td>`; kMerged=true; }
       }
       const cell=(v)=>v?`<td>${v}</td>`:'<td class="zero">·</td>';
-      html+=`<tr class="del-row"><td>${r[0]}</td>${allocCell}${cell(r[1])}${cell(r[2])}${cell(r[3])}</tr>`;
+      html+=`<tr class="del-row"><td>${r[0]}</td>${allocCell}${cell(r[1])}${cell(r[2])}${cell(r[3])}${cell(r[4])}</tr>`;
     });
   });
   const t=DATA[curV].total;
-  html+=`<tr class="total-row"><td>${L().total}</td><td>${fmt(t.alloc)}</td><td style="color:#9CD4E8">${fmt(t.aej)}</td><td style="color:#B7DF8B">${fmt(t.aek)}</td><td style="color:#D9E2E8">${fmt(t.oth)}</td></tr></tbody>`;
+  html+=`<tr class="total-row"><td>${L().total}</td><td>${fmt(t.alloc)}</td><td style="color:#9CD4E8">${fmt(t.aej)}</td><td style="color:#B7DF8B">${fmt(t.aek)}</td><td style="color:#F2A93B">${fmt(t.asj||0)}</td><td style="color:#D9E2E8">${fmt(t.oth)}</td></tr></tbody>`;
   document.getElementById("detailTable").innerHTML=html;
   document.getElementById("detailTitle").textContent=`${L().detail} — ${dispV(curV)}`;
 }
