@@ -182,7 +182,7 @@
 <div class="header">
   <div>
     <h1 id="h1Title">中东航线 Booking Dashboard</h1>
-    <div class="sub">XPBL / LION · Middle East Booking vs Allocation</div>
+    <div class="sub">Middle East Booking vs Allocation</div>
   </div>
   <div class="header-right">
     <img class="brand-logo" src="Dashboard/CULINES logo.png" alt="CULINES · See You Worldwide">
@@ -855,7 +855,7 @@ function updateWeekBox(){
 function updateSub(){
   const m=window.DASHBOARD_META, w=window.OPS_WK_META;
   const sub=document.querySelector(".header .sub");
-  let txt=`${[...new Set(Object.keys(DATA).map(v=>v.slice(0,4)))].join(" / ")} · Middle East Booking vs Allocation`;
+  let txt=`Middle East Booking vs Allocation`;
   if(m) txt+=(m.cls?` · ${m.cls}`:"")+` · Update Time: ${m.generatedAt}`;
   sub.textContent=txt;
 }
