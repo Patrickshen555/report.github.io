@@ -568,7 +568,7 @@ function sortedPorts(v){
   });
 }
 function voyKey(v){ return v.replace("/","").slice(0,8); }
-// 展示用航次名：去掉航向后缀（如 GLBN2645W/E → GLBN2645W）
+// 展示用航次名：去掉航向后缀
 function dispV(v){ const i=(v||"").indexOf("/"); return i>0?v.slice(0,i):v; }
 function fmtMD(d){ return (d.getMonth()+1)+"/"+d.getDate(); }
 function isoWeekNum(d){
