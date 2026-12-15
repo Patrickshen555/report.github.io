@@ -10,15 +10,20 @@
 <script src="Dashboard/ops_wk_map.js"></script>
 <style>
   :root{
-    --cul-green:#8CC63F; --cul-green-dk:#5C9E31; --cul-blue:#0085AD; --cul-navy:#16324F;
-    --page-bg:#EEF2F5; --card-bd:#D9E2E8; --txt:#1E2A36;
+    /* 2026-12-15 主题色取自 CULINES Logo：青蓝 #0089A3 / 绿 #68B858 / 深墨青 #0F4350 */
+    --cul-green:#68B858; --cul-green-dk:#4A9A3F; --cul-blue:#0089A3; --cul-navy:#0F4350;
+    --page-bg:#EFF4F5; --card-bd:#D8E4E6; --txt:#1E2A36;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:"Segoe UI","Microsoft YaHei",sans-serif; background:var(--page-bg); color:var(--txt); padding:24px; }
+  /* 顶部品牌色条：青蓝→绿（取自 Logo） */
+  body::before { content:""; position:fixed; top:0; left:0; right:0; height:4px;
+                 background:linear-gradient(90deg,var(--cul-blue) 0%,#3AA08F 55%,var(--cul-green) 100%); z-index:99; }
   .header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; }
   .header h1 { font-size:26px; color:var(--cul-navy); font-weight:800; letter-spacing:-.3px; }
   .header .sub { font-size:13px; color:#5B6B77; margin-top:4px; }
   .header-right { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .brand-logo { height:46px; width:auto; display:block; }
   .week-box { border:1px solid var(--card-bd); background:#fff; border-radius:8px; padding:8px 16px; text-align:center; box-shadow:0 1px 2px rgba(22,50,79,.05); }
   .week-box b { display:block; font-size:14px; color:var(--cul-navy); font-weight:800; }
   .week-box span { font-size:11.5px; color:#5B6B77; }
@@ -52,15 +57,15 @@
   .vvd-select { position:relative; width:240px; }
   .vvd-select input { width:100%; padding:8px 30px 8px 12px; border:1px solid var(--card-bd); border-radius:8px;
                       font-size:13px; font-weight:600; color:var(--cul-navy); background:#fff; outline:none; }
-  .vvd-select input:focus { border-color:var(--cul-blue); box-shadow:0 0 0 2px rgba(0,133,173,.12); }
+  .vvd-select input:focus { border-color:var(--cul-blue); box-shadow:0 0 0 2px rgba(0,137,163,.14); }
   .vvd-select .vs-caret { position:absolute; right:10px; top:50%; transform:translateY(-50%); color:#5B6B77; pointer-events:none; font-size:12px; }
   .vvd-select .vs-list { display:none; position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:50;
                          background:#fff; border:1px solid var(--card-bd); border-radius:8px; max-height:240px; overflow:auto;
                          box-shadow:0 6px 16px rgba(22,50,79,.12); }
   .vvd-select.open .vs-list { display:block; }
   .vvd-select .vs-item { padding:8px 12px; font-size:13px; font-weight:600; color:#334155; cursor:pointer; }
-  .vvd-select .vs-item:hover { background:#E6F4F8; }
-  .vvd-select .vs-item.cur { color:var(--cul-blue); background:#F0F9FC; }
+  .vvd-select .vs-item:hover { background:#E3F3F5; }
+  .vvd-select .vs-item.cur { color:var(--cul-blue); background:#F2FAFB; }
   .vvd-select .vs-empty { padding:10px 12px; font-size:12px; color:#94a3b8; text-align:center; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
   .card { background:#fff; border-radius:10px; padding:18px; border:1px solid var(--card-bd); box-shadow:0 1px 2px rgba(22,50,79,.04); }
@@ -77,7 +82,7 @@
   th { background:#F4F7F9; color:var(--cul-navy); text-align:right; padding:8px 10px; border-bottom:2px solid var(--cul-green); font-weight:700; position:sticky; top:0; }
   th:first-child, td:first-child { text-align:left; }
   td { padding:6px 10px; border-bottom:1px solid #EAF0F3; text-align:right; font-variant-numeric:tabular-nums; }
-  tr.pol-row td { background:#E6F4F8; font-weight:700; border-top:1px solid #CBE6EF; color:var(--cul-navy); }
+  tr.pol-row td { background:#E3F3F5; font-weight:700; border-top:1px solid #C2E2E7; color:var(--cul-navy); }
   tr.del-row td:first-child { padding-left:28px; color:#64748b; }
   tr.del-row td { color:#334155; }
   /* AEKLF&AEASJ 公用 Allocation 合并单元格：底色+居中+「共用」标注 */
@@ -104,12 +109,12 @@
   .arow .atrack { height:20px; background:#EEF2F5; border:1px solid #E3EAEF; border-radius:6px; overflow:hidden; }
   .arow .afill { height:100%; background:#D93025; border-radius:5px 0 0 5px; transition:width .3s; }
   .arow .afill.warn { background:#F09C90; }
-  .arow .afill.over { background:#16324F; }
+  .arow .afill.over { background:var(--cul-navy); }
   .arow .afill.na { background:#AEBFC9; }
   .arow .ameta { font-size:12.5px; color:#475569; text-align:left; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .arow .ameta b { color:var(--cul-navy); font-weight:800; }
   .arow .ameta .warn { color:#C95546; font-weight:700; }
-  .arow .ameta .over { color:#16324F; font-weight:800; }
+  .arow .ameta .over { color:var(--cul-navy); font-weight:800; }
   .arow .ameta .na, .arow .ameta .omit-tag { color:#94A3B8; }
   .sched-wrap { background:#fff; border-radius:10px; border:1px solid var(--card-bd); box-shadow:0 1px 2px rgba(22,50,79,.04); margin-bottom:20px; overflow-x:auto; }
   .sched { border-collapse:collapse; width:100%; min-width:1560px; font-size:12px; }
@@ -133,9 +138,9 @@
   .sched .acell { min-width:108px; padding:7px 9px 6px; text-align:center; background:#F2F8FB; border-left:2px solid #CFE3EC; vertical-align:middle; }
   .sched .bcell { min-width:112px; padding:7px 9px 6px; text-align:center; background:#EAF5FA; vertical-align:middle; }
   .sched .pline { height:21px; display:flex; align-items:center; justify-content:center; gap:7px; white-space:nowrap; }
-  .sched .pline.r1 { border-bottom:1px dashed #D3E1EA; }
+  .sched .pline.r1 { border-bottom:1px dashed #CFE2E5; }
   .sched .pqty, .sched .aqty, .sched .bqty {
-    font-weight:800; font-size:14px; line-height:1.2; color:#16324F;
+    font-weight:800; font-size:14px; line-height:1.2; color:var(--cul-navy);
     font-variant-numeric:tabular-nums; letter-spacing:-.2px;
     min-width:48px; text-align:right;
   }
@@ -144,8 +149,8 @@
   .sched .pqty.over, .sched .aqty.over, .sched .bqty.over { color:#D93025; }
   .sched .plabel { font-size:9px; font-weight:700; letter-spacing:.2px; }
   .sched .acell .plabel { min-width:64px; text-align:right; }
-  .sched .plabel.j { color:#0085AD; }
-  .sched .plabel.k { color:#5C9E31; }
+  .sched .plabel.j { color:var(--cul-blue); }
+  .sched .plabel.k { color:var(--cul-green-dk); }
   /* 占比标签：小号等宽、柔和配色，与数字形成两列 */
   .sched .ppct { display:inline-block; min-width:44px; text-align:center; padding:1px 5px; border-radius:5px;
                  font-size:10.5px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.45;
@@ -153,17 +158,17 @@
   .sched .ppct.warn { background:#FDF1D8; color:#B45309; }
   .sched .ppct.over { background:#FCE6E3; color:#D93025; }
   /* 满舱=藏青，未满=红色 */
-  .sched .ppct.full { background:#E3EDF5; color:#16324F; }
+  .sched .ppct.full { background:#E1EFF1; color:var(--cul-navy); }
   .sched .ppct.short { background:#FCE6E3; color:#D93025; }
   .sched .bqty.short, .sched .pqty.short { color:#D93025; }
-  .sched .bqty.full, .sched .pqty.full { color:#16324F; }
+  .sched .bqty.full, .sched .pqty.full { color:var(--cul-navy); }
   .sched .pqty.na, .sched .bqty.na { color:#8A99A5; font-weight:600; }
   .sched .pnone { color:#B9C7D1; font-size:13px; }
   .sched .pcell.today { background:#fffbeb; }
   .sched-note { font-size:13px; color:#5B6B77; padding:9px 14px; border-top:1px dashed var(--card-bd); background:#FAFCFD; }
   .sched .empty-row td { color:#94a3b8; text-align:center; padding:10px; }
   .sched .vrow:hover td { background:#f8fafc; cursor:pointer; }
-  .sched .vrow.active td { background:#E6F4F8; }
+  .sched .vrow.active td { background:#E3F3F5; }
   .footer { display:flex; justify-content:space-between; align-items:flex-end; margin-top:8px; padding-top:14px; border-top:1px solid var(--card-bd); }
   .footer .fleft { font-size:11px; color:#8A99A5; }
   .cul-logo { display:flex; align-items:center; gap:8px; }
@@ -180,6 +185,7 @@
     <div class="sub">XPBL / LION · Middle East Booking vs Allocation</div>
   </div>
   <div class="header-right">
+    <img class="brand-logo" src="Dashboard/CULINES logo.png" alt="CULINES · See You Worldwide">
     <div class="switch-row">
       <div class="view-switch">
         <button id="btnAll" class="on">全船视角</button><button id="btnFirst">头程船视角</button>
@@ -210,8 +216,8 @@
   <div class="card">
     <h3 id="pieTitle">各口岸 Booking 结构（占比）</h3>
     <div class="legend-inline">
-      <span><span class="dot" style="background:#0085AD"></span>AEJEA</span>
-      <span><span class="dot" style="background:#8CC63F"></span>AEKLF</span>
+      <span><span class="dot" style="background:#0089A3"></span>AEJEA</span>
+      <span><span class="dot" style="background:#68B858"></span>AEKLF</span>
       <span><span class="dot" style="background:#F2A93B"></span>AEASJ</span>
       <span><span class="dot" style="background:#AEBFC9"></span>Others (AE*&amp;SADMM)</span>
     </div>
@@ -343,7 +349,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-15 09:18", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-15 09:43", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -473,7 +479,7 @@ function setViewMode(m){
   applyLang();      // 复用整体重绘入口（排船表/KPI/饼图/BSA/明细表全部联动）
 }
 
-const C_AEJ="#0085AD", C_AEK="#8CC63F", C_ASJ="#F2A93B", C_OTH="#AEBFC9", C_ALLOC="#D5DEE4";
+const C_AEJ="#0089A3", C_AEK="#68B858", C_ASJ="#F2A93B", C_OTH="#AEBFC9", C_ALLOC="#D5DEE4";
 let curV=Object.keys(VIEW_ALL)[0]||"", pieCharts=[];   // 默认选中数据中第一个航次（不再硬编码，避免默认航次被隐藏后选中空值）
 
 /* ============================ 中英文文案 ============================ */
@@ -493,8 +499,8 @@ const T={
     viewAll:"全船视角", viewFirst:"头程船视角",
     btnAll:"全船视角", btnFirst:"头程船视角",
     tsDrop:"中转货已剔除", tsShort:"中转", tsKeep:"含中转货",
-    noteAll:`各 POL 单元格：上行对应 AEJEA、下行对应 AEKLF&AEASJ（虚线分隔，与 ALLOCATION 列同高对应）　·　颜色：<b style="color:#16324F">■ 藏青 = 已满（≥ Alloc）</b>　<b style="color:#D93025">■ 红 = 未满（&lt; Alloc）</b>　<b style="color:#8A99A5">■ 灰 = 无 Allocation</b><br>全船视角：统计该 VVD 上的全部订舱，包含由他船转运过来、在本船中转后再出运的货`,
-    noteFirst:`各 POL 单元格：上行对应 AEJEA、下行对应 AEKLF&AEASJ（虚线分隔，与 ALLOCATION 列同高对应）　·　颜色：<b style="color:#16324F">■ 藏青 = 已满（≥ Alloc）</b>　<b style="color:#D93025">■ 红 = 未满（&lt; Alloc）</b>　<b style="color:#8A99A5">■ 灰 = 无 Allocation</b><br>头程船视角：仅统计本船为该票货 <b>1st Vessel</b> 的订舱，中转货不计入——此口径的 Booking 才与 Allocation 同口径比较`,
+    noteAll:`各 POL 单元格：上行对应 AEJEA、下行对应 AEKLF&AEASJ（虚线分隔，与 ALLOCATION 列同高对应）　·　颜色：<b style="color:#0F4350">■ 藏青 = 已满（≥ Alloc）</b>　<b style="color:#D93025">■ 红 = 未满（&lt; Alloc）</b>　<b style="color:#8A99A5">■ 灰 = 无 Allocation</b><br>全船视角：统计该 VVD 上的全部订舱，包含由他船转运过来、在本船中转后再出运的货`,
+    noteFirst:`各 POL 单元格：上行对应 AEJEA、下行对应 AEKLF&AEASJ（虚线分隔，与 ALLOCATION 列同高对应）　·　颜色：<b style="color:#0F4350">■ 藏青 = 已满（≥ Alloc）</b>　<b style="color:#D93025">■ 红 = 未满（&lt; Alloc）</b>　<b style="color:#8A99A5">■ 灰 = 无 Allocation</b><br>头程船视角：仅统计本船为该票货 <b>1st Vessel</b> 的订舱，中转货不计入——此口径的 Booking 才与 Allocation 同口径比较`,
     updated:"更新", wkMap:"WK映射"
   },
   en:{
@@ -511,8 +517,8 @@ const T={
     viewAll:"All on board", viewFirst:"1st Vessel",
     btnAll:"Whole Vessel", btnFirst:"First Leg",
     tsDrop:"transshipped cargo excluded", tsShort:"T/S", tsKeep:"incl. transshipped",
-    noteAll:`Each POL cell: top row = AEJEA, bottom row = AEKLF&AEASJ (dashed divider aligned with the ALLOCATION column)　·　Colours: <b style="color:#16324F">■ Navy = Full (≥ Alloc)</b>　<b style="color:#D93025">■ Red = Not full (&lt; Alloc)</b>　<b style="color:#8A99A5">■ Grey = No Allocation</b><br>All on board: all bookings on this VVD, including cargo transshipped from other vessels and re-shipped after transhipment on this vessel`,
-    noteFirst:`Each POL cell: top row = AEJEA, bottom row = AEKLF&AEASJ (dashed divider aligned with the ALLOCATION column)　·　Colours: <b style="color:#16324F">■ Navy = Full (≥ Alloc)</b>　<b style="color:#D93025">■ Red = Not full (&lt; Alloc)</b>　<b style="color:#8A99A5">■ Grey = No Allocation</b><br>1st Vessel: only bookings where this vessel is the <b>first vessel</b> of the shipment; transshipped cargo excluded — only this Booking is comparable with Allocation`,
+    noteAll:`Each POL cell: top row = AEJEA, bottom row = AEKLF&AEASJ (dashed divider aligned with the ALLOCATION column)　·　Colours: <b style="color:#0F4350">■ Navy = Full (≥ Alloc)</b>　<b style="color:#D93025">■ Red = Not full (&lt; Alloc)</b>　<b style="color:#8A99A5">■ Grey = No Allocation</b><br>All on board: all bookings on this VVD, including cargo transshipped from other vessels and re-shipped after transhipment on this vessel`,
+    noteFirst:`Each POL cell: top row = AEJEA, bottom row = AEKLF&AEASJ (dashed divider aligned with the ALLOCATION column)　·　Colours: <b style="color:#0F4350">■ Navy = Full (≥ Alloc)</b>　<b style="color:#D93025">■ Red = Not full (&lt; Alloc)</b>　<b style="color:#8A99A5">■ Grey = No Allocation</b><br>1st Vessel: only bookings where this vessel is the <b>first vessel</b> of the shipment; transshipped cargo excluded — only this Booking is comparable with Allocation`,
     updated:"Updated", wkMap:"WK mapping"
   }
 };
@@ -621,7 +627,7 @@ function renderOverview(){
     const colStart=new Date(monday); colStart.setDate(monday.getDate()+i*7);
     const colEnd=new Date(colStart); colEnd.setDate(colStart.getDate()+6);
     const wkNum=isoWeekNum(colStart);
-    const wkBg=i===0?"#16324F":"#7A8B99";
+    const wkBg=i===0?"#0F4350":"#6E8288";
 
     const vessels=Object.keys(DATA).filter(v=>{
       const info=wkMap[voyKey(v)];
@@ -677,9 +683,9 @@ function renderKpis(){
     ?`<div class="tsnote">${VIEW_MODE==="first"?L().tsDrop:L().tsKeep} ${tsQty(curV).toLocaleString()}</div>`:"";
   document.getElementById("kpis").innerHTML=`
     <div class="kpi"><div class="label">Allocation</div><div class="value">${fmt(t.alloc)}</div><div class="pct" style="color:#64748b">TEU</div></div>
-    <div class="kpi"><div class="label">AEJEA Booking</div><div class="value" style="color:${C_AEJ}">${fmt(t.aej)}</div><div class="pct" style="color:${t.aej>t.alloc?'#dc2626':'#5C9E31'}">${pct(t.aej,t.alloc)} of Allocation</div>${tsNote}</div>
-    <div class="kpi"><div class="label">AEKLF Booking</div><div class="value" style="color:${C_AEK}">${fmt(t.aek)}</div><div class="pct" style="color:#5C9E31">${pct(t.aek,t.alloc)} of Allocation</div>${tsNote}</div>
-    <div class="kpi"><div class="label">AEASJ Booking</div><div class="value" style="color:${C_ASJ}">${fmt(t.asj||0)}</div><div class="pct" style="color:#5C9E31">${pct(t.asj||0,t.alloc)} of Allocation</div>${tsNote}</div>
+    <div class="kpi"><div class="label">AEJEA Booking</div><div class="value" style="color:${C_AEJ}">${fmt(t.aej)}</div><div class="pct" style="color:${t.aej>t.alloc?'#dc2626':'var(--cul-green-dk)'}">${pct(t.aej,t.alloc)} of Allocation</div>${tsNote}</div>
+    <div class="kpi"><div class="label">AEKLF Booking</div><div class="value" style="color:${C_AEK}">${fmt(t.aek)}</div><div class="pct" style="color:var(--cul-green-dk)">${pct(t.aek,t.alloc)} of Allocation</div>${tsNote}</div>
+    <div class="kpi"><div class="label">AEASJ Booking</div><div class="value" style="color:${C_ASJ}">${fmt(t.asj||0)}</div><div class="pct" style="color:var(--cul-green-dk)">${pct(t.asj||0,t.alloc)} of Allocation</div>${tsNote}</div>
     <div class="kpi"><div class="label">Others (AE*&amp;SADMM)</div><div class="value" style="color:#475569">${fmt(t.oth)}</div><div class="pct" style="color:#64748b">${pct(t.oth,t.alloc)} of Allocation</div></div>`;
 }
 
@@ -832,7 +838,7 @@ function applyLang(){
   document.getElementById("bsaLegend").innerHTML=`
       <span><span class="dot" style="background:#D93025"></span>${L().lgProgress}</span>
       <span><span class="dot" style="background:#F09C90"></span>${L().lgNear}</span>
-      <span><span class="dot" style="background:#16324F"></span>${L().lgFull}</span>
+      <span><span class="dot" style="background:#0F4350"></span>${L().lgFull}</span>
       <span><span class="dot" style="background:#AEBFC9"></span>${L().lgNA}</span>`;
   vsInput.placeholder=L().ph;
   document.getElementById("btnAll").textContent=L().btnAll;
