@@ -260,9 +260,9 @@
    ============================================================ */
 const FALLBACK_DATA = {
   "CMSR2648W": {
-    total: { alloc:300, aej:89, aek:42, asj:0, oth:0 },
+    total: { alloc:220, aej:89, aek:42, asj:0, oth:0 },
     ports: [
-      { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
+      { pol:"CNTAO", alloc:70.0, aA:35.0, aK:35.0, rows:[] },
       { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[["AEJEA",89,null,null,null], ["AEKLF&AEASJ",null,42,null,null]] }
     ]
   },
@@ -322,10 +322,9 @@ const FALLBACK_DATA = {
     ]
   },
   "ZGNC2653W": {
-    total: { alloc:350, aej:0, aek:0, asj:0, oth:0 },
+    total: { alloc:150, aej:0, aek:0, asj:0, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
-      { pol:"CNNAS", alloc:200.0, aA:100.0, aK:100.0, rows:[] }
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
     ]
   },
   "ZYHS2644W": {
@@ -349,7 +348,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-15 15:04", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-16 09:10", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -419,8 +418,7 @@ let FALLBACK_FIRST = {
   "ZGNC2653W": {
     total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
-      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
-      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "ZYHS2644W": {
