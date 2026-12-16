@@ -355,7 +355,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:05", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:08", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -712,11 +712,15 @@ function renderPies(){
       cv.innerHTML='<canvas></canvas>';
       item.appendChild(cv);
       // 比例标注：AEJEA : AEKLF&AEASJ（头程两大订舱口）、AEKLF : AEASJ（绿橙拆分比）
+      // 统一「1 : x」格式：AEJEA 为 1 对比 AEKLF&AEASJ；AEKLF 为 1 对比 AEASJ
       const kA=(s.aek||0)+(s.asj||0);
-      const fmtN=v=>Math.round(v).toLocaleString();
+      const rx=(a,b)=>{ // a 为基准(=1)，b 为对比项；基准为 0 时无法成比例，退回原始数值
+        if(a>0) return `1 : ${(b/a).toFixed(2).replace(/\.?0+$/,"")||"0"}`;
+        return `${Math.round(a).toLocaleString()} : ${Math.round(b).toLocaleString()}`;
+      };
       item.insertAdjacentHTML("beforeend",
-        `<div class="p-ratio"><span class="rl">AEJEA : AEKLF&amp;AEASJ</span><span class="rv"><b style="color:${C_AEJ}">${fmtN(s.aej||0)}</b> : <b style="color:var(--cul-navy)">${fmtN(kA)}</b></span></div>`
-       +`<div class="p-ratio"><span class="rl">AEKLF : AEASJ</span><span class="rv"><b style="color:${C_AEK}">${fmtN(s.aek||0)}</b> : <b style="color:${C_ASJ}">${fmtN(s.asj||0)}</b></span></div>`);
+        `<div class="p-ratio"><span class="rl">AEJEA : AEKLF&amp;AEASJ</span><span class="rv"><b style="color:${C_AEJ}">${rx(s.aej||0,kA)}</b></span></div>`
+       +`<div class="p-ratio"><span class="rl">AEKLF : AEASJ</span><span class="rv"><b style="color:${C_AEK}">${rx(s.aek||0,s.asj||0)}</b></span></div>`);
     }
     grid.appendChild(item);
     if(s.total){
