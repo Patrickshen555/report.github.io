@@ -355,7 +355,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:08", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:27", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -733,10 +733,12 @@ function renderPies(){
         }]},
         plugins:[ChartDataLabels],
         options:{ responsive:true, maintainAspectRatio:false, cutout:"45%",
+          layout:{ padding:12 },
           plugins:{ legend:{display:false},
-            datalabels:{ color:"#fff", font:{weight:"700",size:11},
-              textStrokeColor:"rgba(22,50,79,.35)", textStrokeWidth:2,
-              formatter:(v,ctx)=>{ const p=v/s.total; return v>0&&p>=0.07 ? v : ""; } },
+            datalabels:{ color:"#334155", font:{weight:"700",size:11},
+              anchor:"end", align:"end", offset:4,
+              formatter:(v,ctx)=>{ const q=v/s.total*100;
+                return v>0 ? (q>=5 ? Math.round(q)+"%" : q.toFixed(1)+"%") : ""; } },
             tooltip:{ callbacks:{ label:c=>`${c.label}: ${c.raw} TEU (${(c.raw/s.total*100).toFixed(1)}%)` } } } }
       });
       pieCharts.push(ch);
