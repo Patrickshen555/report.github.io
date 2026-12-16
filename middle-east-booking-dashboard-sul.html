@@ -76,7 +76,7 @@
   .pie-item { text-align:center; }
   .pie-item .p-title { font-size:13px; font-weight:700; color:#0f172a; }
   .pie-item .p-sub { font-size:11px; color:#64748b; margin-bottom:4px; }
-  .pie-item .p-box { position:relative; height:120px; }
+  .pie-item .p-box { position:relative; height:144px; }
   /* 饼图下方比例标注：AEJEA : AEKLF&AEASJ、AEKLF : AEASJ（2026-12-16 用户要求） */
   .pie-item .p-ratio { display:flex; justify-content:space-between; align-items:baseline; gap:4px;
                        margin-top:3px; padding:0 3px; font-size:10.5px; line-height:1.35; }
@@ -355,7 +355,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:27", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:34", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -733,10 +733,10 @@ function renderPies(){
         }]},
         plugins:[ChartDataLabels],
         options:{ responsive:true, maintainAspectRatio:false, cutout:"45%",
-          layout:{ padding:12 },
+          layout:{ padding:{ top:20, bottom:20, left:14, right:14 } },
           plugins:{ legend:{display:false},
             datalabels:{ color:"#334155", font:{weight:"700",size:11},
-              anchor:"end", align:"end", offset:4,
+              anchor:"end", align:"end", offset:2, clamp:true,
               formatter:(v,ctx)=>{ const q=v/s.total*100;
                 return v>0 ? (q>=5 ? Math.round(q)+"%" : q.toFixed(1)+"%") : ""; } },
             tooltip:{ callbacks:{ label:c=>`${c.label}: ${c.raw} TEU (${(c.raw/s.total*100).toFixed(1)}%)` } } } }
