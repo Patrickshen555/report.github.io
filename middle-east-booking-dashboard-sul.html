@@ -72,11 +72,18 @@
   .card h3 { font-size:15px; margin-bottom:12px; color:var(--cul-navy); font-weight:800; padding-left:10px; border-left:4px solid var(--cul-green); line-height:1.3; }
   .chart-box { position:relative; height:320px; }
   .chart-box.tall { height:420px; }
-  .pie-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; max-height:420px; overflow:auto; padding:2px; }
+  .pie-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; max-height:480px; overflow:auto; padding:2px; }
   .pie-item { text-align:center; }
   .pie-item .p-title { font-size:13px; font-weight:700; color:#0f172a; }
   .pie-item .p-sub { font-size:11px; color:#64748b; margin-bottom:4px; }
   .pie-item .p-box { position:relative; height:120px; }
+  /* 饼图下方比例标注：AEJEA : AEKLF&AEASJ、AEKLF : AEASJ（2026-12-16 用户要求） */
+  .pie-item .p-ratio { display:flex; justify-content:space-between; align-items:baseline; gap:4px;
+                       margin-top:3px; padding:0 3px; font-size:10.5px; line-height:1.35; }
+  .pie-item .p-ratio:first-of-type { border-top:1px dashed #E2EBEE; padding-top:3px; margin-top:5px; }
+  .pie-item .p-ratio .rl { color:#64748B; white-space:nowrap; }
+  .pie-item .p-ratio .rv { font-variant-numeric:tabular-nums; white-space:nowrap; color:#334155; }
+  .pie-item .p-ratio .rv b { font-weight:700; }
   .pie-item .empty { height:120px; display:flex; align-items:center; justify-content:center; color:#cbd5e1; font-size:12px; background:#f8fafc; border-radius:8px; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
   th { background:#F4F7F9; color:var(--cul-navy); text-align:right; padding:8px 10px; border-bottom:2px solid var(--cul-green); font-weight:700; position:sticky; top:0; }
@@ -348,7 +355,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-16 09:22", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-16 12:04", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -704,6 +711,12 @@ function renderPies(){
       cv.className="p-box";
       cv.innerHTML='<canvas></canvas>';
       item.appendChild(cv);
+      // 比例标注：AEJEA : AEKLF&AEASJ（头程两大订舱口）、AEKLF : AEASJ（绿橙拆分比）
+      const kA=(s.aek||0)+(s.asj||0);
+      const fmtN=v=>Math.round(v).toLocaleString();
+      item.insertAdjacentHTML("beforeend",
+        `<div class="p-ratio"><span class="rl">AEJEA : AEKLF&amp;AEASJ</span><span class="rv"><b style="color:${C_AEJ}">${fmtN(s.aej||0)}</b> : <b style="color:var(--cul-navy)">${fmtN(kA)}</b></span></div>`
+       +`<div class="p-ratio"><span class="rl">AEKLF : AEASJ</span><span class="rv"><b style="color:${C_AEK}">${fmtN(s.aek||0)}</b> : <b style="color:${C_ASJ}">${fmtN(s.asj||0)}</b></span></div>`);
     }
     grid.appendChild(item);
     if(s.total){
