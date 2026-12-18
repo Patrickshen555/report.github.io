@@ -367,10 +367,12 @@ const FALLBACK_DATA = {
   "H7382648W": {
     total: { alloc:2900, aej:553, aek:354, asj:151, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:901.0, aA:449.0, aK:452.0, rows:[["AEJEA",428,null,null,null], ["AEKLF&AEASJ",null,317,113,null]] },
-      { pol:"CNNGB", alloc:900.0, aA:449.0, aK:451.0, rows:[] },
-      { pol:"CNSHK", alloc:899.0, aA:448.0, aK:451.0, rows:[] },
-      { pol:"JP", alloc:200.0, aA:125.0, aK:75.0, rows:[["AEJEA",125,null,null,null], ["AEKLF&AEASJ",null,37,38,null]] }
+      { pol:"CNSHA", alloc:899.0, aA:447.0, aK:452.0, rows:[["AEJEA",428,null,null,null], ["AEKLF&AEASJ",null,317,113,null]] },
+      { pol:"CNNGB", alloc:852.0, aA:422.0, aK:430.0, rows:[] },
+      { pol:"CNSHK", alloc:869.0, aA:433.0, aK:436.0, rows:[] },
+      { pol:"JP", alloc:200.0, aA:125.0, aK:75.0, rows:[["AEJEA",125,null,null,null], ["AEKLF&AEASJ",null,37,38,null]] },
+      { pol:"CNSWA", alloc:30.0, aA:15.0, aK:15.0, rows:[] },
+      { pol:"CNXGG", alloc:50.0, aA:25.0, aK:25.0, rows:[] }
     ]
   },
   "SGRV2652W": {
@@ -381,7 +383,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-18 12:05", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-18 13:50", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -485,12 +487,14 @@ let FALLBACK_FIRST = {
     ]
   },
   "H7382648W": {
-    total: { alloc:901, aej:428, aek:317, asj:113, oth:0 },
+    total: { alloc:899, aej:428, aek:317, asj:113, oth:0 },
     ports: [
-      { pol:"CNSHA", alloc:901.0, aA:449.0, aK:452.0, rows:[["AEJEA",428,null,null,null], ["AEKLF&AEASJ",null,317,113,null]] },
+      { pol:"CNSHA", alloc:899.0, aA:447.0, aK:452.0, rows:[["AEJEA",428,null,null,null], ["AEKLF&AEASJ",null,317,113,null]] },
       { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
-      { pol:"JP", alloc:null, aA:null, aK:null, rows:[] }
+      { pol:"JP", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNSWA", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "SGRV2652W": {
