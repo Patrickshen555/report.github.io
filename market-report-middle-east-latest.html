@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Report - Middle East (WK51)</title>
+<style>
+  :root{
+    --navy:#0f2f6b; --blue:#1d5fc0; --blue-light:#eaf1fb; --ink:#1f2a3d;
+    --gray:#6b7a90; --line:#e3e9f2; --bg:#f4f6fa; --card:#ffffff;
+    --down:#d93030; --t1:#f0932b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;padding:24px 0 40px;}
+  .page{max-width:1320px;margin:0 auto;padding:0 24px}
+  .banner{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);color:#fff;
+    border-radius:14px;padding:26px 32px;display:flex;justify-content:space-between;
+    align-items:flex-end;flex-wrap:wrap;gap:12px;box-shadow:0 6px 18px rgba(15,47,107,.18);}
+  .banner h1{font-size:24px;letter-spacing:1px;font-weight:700}
+  .banner .sub{margin-top:6px;font-size:13px;opacity:.85}
+  .toolbar{display:flex;justify-content:flex-end;gap:8px;margin:14px 0 6px}
+  .btn-print{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:8px;
+    padding:7px 16px;font-size:13px;cursor:pointer;}
+  .btn-print:hover{background:var(--blue-light)}
+  section{margin-top:26px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .sec-head .no{background:var(--navy);color:#fff;width:26px;height:26px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .sec-head h2{font-size:18px;color:var(--navy)}
+  .sec-head .hint{font-size:12.5px;color:var(--gray)}
+  .del-tag{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;
+    padding:1px 10px;font-size:12.5px;font-weight:600;margin-left:6px;vertical-align:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+    box-shadow:0 2px 8px rgba(31,42,61,.05)}
+  .card h3{font-size:15px;color:var(--ink);margin-bottom:14px;padding-left:10px;border-left:4px solid var(--blue)}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--gray);margin-bottom:8px;flex-wrap:wrap}
+  .legend .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .legend .sq{display:inline-block;width:12px;height:12px;border:1px solid #a9c2e4;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .chart-box{width:100%;height:auto;display:block}
+  .pending-box{background:#fff;border:1.5px dashed #c9d8ef;border-radius:12px;padding:18px 20px;
+    color:var(--gray);font-size:13px;margin-top:14px}
+  .pending-box b{color:var(--navy)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--blue-light);color:var(--navy);text-align:left;font-weight:600;
+    padding:9px 12px;white-space:nowrap;border-bottom:2px solid #c9d8ef}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .analysis{background:#fbfcfe;border:1.5px dashed #b9c9e4;border-radius:10px;
+    padding:14px 18px;margin-top:14px;font-size:13px;line-height:1.85}
+  .analysis:hover{border-color:var(--blue)}
+  .analysis:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(29,95,192,.12)}
+  .analysis .at{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;
+    font-weight:700;color:var(--navy);margin-bottom:8px}
+  .analysis .at .tip{font-size:11.5px;font-weight:400;color:var(--gray)}
+  .analysis p{margin:6px 0}
+  .analysis b{color:var(--navy)}
+  .analysis .tag{display:inline-block;background:var(--blue-light);color:var(--navy);
+    border-radius:6px;padding:0 8px;font-size:12px;font-weight:600;margin-right:6px}
+  .analysis .pol{margin:8px 0 2px;font-size:13px}
+  .heat-wrap{overflow-x:auto;margin-top:2px;border-radius:8px;border:1px solid var(--line);padding-bottom:8px}
+  table.heat{width:max-content;border-collapse:collapse;table-layout:fixed;font-size:11px}
+  table.heat th{background:var(--navy);color:#fff;padding:9px 6px;font-weight:600;font-size:12px;
+    line-height:1.45;border:1px solid #0d2a61;min-width:168px}
+  table.heat th:first-child{min-width:76px;max-width:76px;position:sticky;left:0;z-index:2}
+  table.heat th .wktag{font-size:9.5px;font-weight:400;opacity:.85;margin-top:2px}
+  table.heat th [contenteditable]{cursor:text;border-radius:3px}
+  table.heat th [contenteditable]:focus{outline:none;background:rgba(255,255,255,.16);
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+  table.heat td{border:1px solid var(--line);min-width:168px}
+  td.pol-cell{background:var(--blue-light);font-weight:700;padding:8px 10px;white-space:nowrap;
+    vertical-align:middle;min-width:76px;max-width:76px;position:sticky;left:0;z-index:1}
+  td.pol-cell .pname{font-size:13px;color:var(--navy)}
+  td.hcell{padding:7px 8px;color:#fff;vertical-align:middle;line-height:1.5}
+  td.hcell .l1{font-size:11.5px;font-weight:700;white-space:nowrap}
+  td.hcell .l2{font-size:11px;font-weight:700;opacity:.97;white-space:nowrap;margin-top:4px}
+  td.hcell .l3{font-size:10.5px;font-weight:700;opacity:.95;white-space:nowrap;margin-top:4px}
+  td.hcell .dl{font-size:10.5px;font-weight:400;opacity:.95;white-space:nowrap;margin-top:1px;
+    padding-left:7px;border-left:2px solid rgba(255,255,255,.35)}
+  td.hcell.empty{background:#f5f5f5;color:#bbb;text-align:center;font-size:14px}
+  .footer{margin-top:22px;text-align:center;font-size:12px;color:var(--gray)}
+  @media print{body{background:#fff;padding:0}.btn-print{display:none}.card,.banner{box-shadow:none}.page{max-width:100%}}
+</style>
+</head>
+<body data-ver="me-drr-wk51-7">
+<div class="page">
+
+  <div class="banner">
+    <div>
+      <h1>Marketing Report</h1>
+      <div class="sub">Weekly Rate Review · Middle East | WK51 (WK50–WK51 · 12/2 – 12/22) | Split by DEL: AEJEA / AEKLF (two full reviews)</div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <span id="saveStatus" style="margin-right:auto;font-size:12px;color:var(--gray);align-self:center"></span>
+    <button class="btn-print" onclick="exportHTML()" title="Export current edits as a full HTML file; overwrite the original to save">⇩ Export HTML</button>
+    <button class="btn-print" onclick="resetEdits()" title="Discard browser-local edits and restore the file content">♻ Reset to File</button>
+    <button class="btn-print" onclick="window.print()">🖨 Print / Export PDF</button>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <span class="no">1</span>
+      <h2>Weekly Rate Review · WK50–WK51 (12/2 – 12/22)<span class="del-tag">AEJEA (Jebel Ali)</span></h2>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <h3>Weekly Completed VVD: USD/40' Middle East (3-Tier)</h3>
+      <div class="legend">
+        <span><span class="sq" style="background:#c9d9f0"></span>FAK Ratio (bar, left %)</span>
+        <span><span class="dot" style="background:#1d5fc0"></span>CUL FAK (line, right)</span>
+        <span><span class="dot" style="background:#2e9e5b"></span>CUL Deal (line, right)</span>
+        <span><span class="dot" style="background:#f0932b"></span>CUL T1 (line, right)</span>
+      </div>
+      <svg class="chart-box" id="chartSvg_AEJEA" viewBox="0 0 860 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weekly Rate Review Chart AEJEA">
+        <g id="chartPlot_AEJEA"></g>
+      </svg>
+      <div class="pending-box" id="dataHint_AEJEA" style="display:none;">
+        <b>Note:</b> Based on completed-voyage three-tier rate analysis (Shipper version). AEJEA only only. Hover bars for detail.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>POL × Voyage Heatmap: FAK+T1 Ratio (bg) with FAK / T1 / SPOT Volume &amp; Price</h3>
+      <div class="heat-wrap">
+        <table class="heat" id="heatTable_AEJEA"></table>
+      </div>
+      <div class="legend" style="margin-top:10px;justify-content:center">
+        <span><span class="sq" style="background:#2E7D32"></span>FAK+T1 ≥80%</span>
+        <span><span class="sq" style="background:#66BB6A"></span>60-79%</span>
+        <span><span class="sq" style="background:#FFA726"></span>40-59%</span>
+        <span><span class="sq" style="background:#FF7043"></span>20-39%</span>
+        <span><span class="sq" style="background:#f44336"></span>&lt;20%</span>
+        <span><span class="sq" style="background:#f5f5f5;border:1px solid #ddd"></span>No Volume</span>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--gray);text-align:center">
+        Basis: DEL = <b>AEJEA</b> only | <b>Heat color = (FAK+T1) TEU / total TEU</b> (contract-tier share; TEU = 1×20GP + 2×40HQ) | Bar label = FAK TEU / total TEU | 3 tiers by deal vs FAK/T1 benchmark from Port_Rate_Submission_Tracker (≥FAK → FAK, ≥T1 → T1, &lt;T1 → SPOT; JFBH2649W has no T1 tier) | Cell price = per-DEL <b>40' deal</b> (TEU-weighted); only when no 40' deal does it fall back to 20' deal, marked <b>(20')</b>; missing deal price → <b>pending</b> (excluded from price avg)
+      </div>
+      <div class="analysis" contenteditable="true" spellcheck="false">
+        <div class="at">POL Performance Analysis<span class="tip">Click to edit</span></div>
+        <p><span class="tag">① H7282649W (CGX · WK51 · 722T · FAK 39.1% · Avg USD 8,873 / FAK USD 8,897 / T1 USD 8,848)</span></p>
+        <p class="pol">Main drag: <b>Ningbo 310T T1 @ 8,909</b> (89.1% T1; only 38T FAK @ 9,116) — main drag · <b>Shekou 83T T1 @ 8,619</b> + 232T FAK @ 8,911 · Shantou 12T FAK @ 8,200.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="no">2</span>
+      <h2>Weekly Rate Review · WK50–WK51 (12/2 – 12/22)<span class="del-tag">AEKLF (Khor Al Khafji)</span></h2>
+    </div>
+
+    <div class="card" style="margin-top:0">
+      <h3>Weekly Completed VVD: USD/40' Middle East (3-Tier)</h3>
+      <div class="legend">
+        <span><span class="sq" style="background:#c9d9f0"></span>FAK Ratio (bar, left %)</span>
+        <span><span class="dot" style="background:#1d5fc0"></span>CUL FAK (line, right)</span>
+        <span><span class="dot" style="background:#2e9e5b"></span>CUL Deal (line, right)</span>
+        <span><span class="dot" style="background:#f0932b"></span>CUL T1 (line, right)</span>
+      </div>
+      <svg class="chart-box" id="chartSvg_AEKLF" viewBox="0 0 860 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weekly Rate Review Chart AEKLF">
+        <g id="chartPlot_AEKLF"></g>
+      </svg>
+      <div class="pending-box" id="dataHint_AEKLF" style="display:none;">
+        <b>Note:</b> Based on completed-voyage three-tier rate analysis (Shipper version). AEKLF only only. Hover bars for detail.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>POL × Voyage Heatmap: FAK+T1 Ratio (bg) with FAK / T1 / SPOT Volume &amp; Price</h3>
+      <div class="heat-wrap">
+        <table class="heat" id="heatTable_AEKLF"></table>
+      </div>
+      <div class="legend" style="margin-top:10px;justify-content:center">
+        <span><span class="sq" style="background:#2E7D32"></span>FAK+T1 ≥80%</span>
+        <span><span class="sq" style="background:#66BB6A"></span>60-79%</span>
+        <span><span class="sq" style="background:#FFA726"></span>40-59%</span>
+        <span><span class="sq" style="background:#FF7043"></span>20-39%</span>
+        <span><span class="sq" style="background:#f44336"></span>&lt;20%</span>
+        <span><span class="sq" style="background:#f5f5f5;border:1px solid #ddd"></span>No Volume</span>
+      </div>
+      <div style="margin-top:8px;font-size:12px;color:var(--gray);text-align:center">
+        Basis: DEL = <b>AEKLF</b> only | <b>Heat color = (FAK+T1) TEU / total TEU</b> (contract-tier share; TEU = 1×20GP + 2×40HQ) | Bar label = FAK TEU / total TEU | 3 tiers by deal vs FAK/T1 benchmark from Port_Rate_Submission_Tracker (≥FAK → FAK, ≥T1 → T1, &lt;T1 → SPOT; JFBH2649W has no T1 tier) | Cell price = per-DEL <b>40' deal</b> (TEU-weighted); only when no 40' deal does it fall back to 20' deal, marked <b>(20')</b>; missing deal price → <b>pending</b> (excluded from price avg)
+      </div>
+      <div class="analysis" contenteditable="true" spellcheck="false">
+        <div class="at">POL Performance Analysis<span class="tip">Click to edit</span></div>
+        <p><span class="tag">① H7282649W (CGX · WK51 · 780T · FAK 18.6% · Avg USD 6,974 / FAK USD 7,212 / T1 USD 7,169)</span></p>
+        <p class="pol">Main drag: <b>Ningbo 190T SPOT @ 6,500</b> (47.1%) + 187T T1 @ 7,245 (only 26T FAK @ 7,400) · <b>Shekou 96T SPOT @ 7,000</b> + 135T T1 @ 7,063 + 117T FAK @ 7,109 · Shantou 2T FAK @ 6,000 (20').</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    CULINES Marketing · Marketing Report Middle East WK51 (WK50–WK51 window, AEJEA / AEKLF split, 3-Tier) | Internal Use Only
+  </div>
+</div>
+
+<script>
+
+/* ===== Two independent views: AEJEA / AEKLF (bar chart + heatmap, 3-tier) ===== */
+var VIEWS = [{"key": "AEJEA", "DATA": {"weeks": [{"wk": "WK50", "vvds": [{"vvd": "CAKB2648W", "ratio": 100.0, "fak": 8900, "oft": 8900, "t1": null}, {"vvd": "JFBH2649W", "ratio": 100.0, "fak": 8900, "oft": 8875, "t1": null}, {"vvd": "MZBG2648W", "ratio": 62.7, "fak": 8900, "oft": 7881, "t1": 8014}]}, {"wk": "WK51", "vvds": [{"vvd": "H7282649W", "ratio": 39.1, "fak": 8897, "oft": 8873, "t1": 8848}]}]}, "HEAT": [{"vvd": "CAKB2648W", "wk": "WK50", "date": "12-02", "pols": {"CNNGB": {"fak_pct": 100.0, "fak_teu": 104.0, "fak_price": 8900, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 8900, "t": 104, "f": 40}], "t1": [], "nf": []}}}}, {"vvd": "JFBH2649W", "wk": "WK50", "date": "12-05", "pols": {"CNNGB": {"fak_pct": 100.0, "fak_teu": 121.0, "fak_price": 8875, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 8875, "t": 121, "f": 40}], "t1": [], "nf": []}}}}, {"vvd": "MZBG2648W", "wk": "WK50", "date": "12-05", "pols": {"CNSHA": {"fak_pct": 100.0, "fak_teu": 34.0, "fak_price": 7182, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 7182, "t": 34, "f": 40}], "t1": [], "nf": []}}, "CNNGB": {"fak_pct": 0.0, "fak_teu": 0.0, "fak_price": null, "t1_pct": 100.0, "t1_teu": 22.0, "t1_price": 7800, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [], "t1": [{"d": "AEJEA", "p": 7800, "t": 22, "f": 40}], "nf": []}}, "CNSHK": {"fak_pct": 68.4, "fak_teu": 13.0, "fak_price": 9423, "t1_pct": 31.6, "t1_teu": 6.0, "t1_price": 8800, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 9423, "t": 13, "f": 40}], "t1": [{"d": "AEJEA", "p": 8800, "t": 6, "f": 40}], "nf": []}}}}, {"vvd": "H7282649W", "wk": "WK51", "date": "12-22", "pols": {"CNNGB": {"fak_pct": 10.9, "fak_teu": 38.0, "fak_price": 9116, "t1_pct": 89.1, "t1_teu": 310.0, "t1_price": 8909, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 9100, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 9116, "t": 38, "f": 40}], "t1": [{"d": "AEJEA", "p": 8909, "t": 310, "f": 40}], "nf": []}}, "CNSHK": {"fak_pct": 64.1, "fak_teu": 232.0, "fak_price": 8911, "t1_pct": 22.9, "t1_teu": 83.0, "t1_price": 8619, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 47.0, "fak_list": 8900, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 8911, "t": 232, "f": 40}], "t1": [{"d": "AEJEA", "p": 8619, "t": 83, "f": 40}], "nf": []}}, "CNSWA": {"fak_pct": 100.0, "fak_teu": 12.0, "fak_price": 8200, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 8200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEJEA", "p": 8200, "t": 12, "f": 40}], "t1": [], "nf": []}}}}], "OVR": /*__OVR_AEJEA_S__*/{}/*__OVR_AEJEA_E__*/},{"key": "AEKLF", "DATA": {"weeks": [{"wk": "WK50", "vvds": [{"vvd": "CAKB2648W", "ratio": 100.0, "fak": 7200, "oft": 7117, "t1": null}, {"vvd": "JFBH2649W", "ratio": 74.7, "fak": 7200, "oft": 6932, "t1": null}, {"vvd": "MZBG2648W", "ratio": 64.0, "fak": 7200, "oft": 6520, "t1": null}]}, {"wk": "WK51", "vvds": [{"vvd": "H7282649W", "ratio": 18.6, "fak": 7212, "oft": 6974, "t1": 7169}]}]}, "HEAT": [{"vvd": "CAKB2648W", "wk": "WK50", "date": "12-02", "pols": {"CNNGB": {"fak_pct": 100.0, "fak_teu": 48.0, "fak_price": 7117, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 7117, "t": 48, "f": 40}], "t1": [], "nf": []}}}}, {"vvd": "JFBH2649W", "wk": "WK50", "date": "12-05", "pols": {"CNNGB": {"fak_pct": 74.7, "fak_teu": 148.0, "fak_price": 7078, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 25.3, "nf_teu": 50.0, "nf_price": 6500, "pend_teu": 0.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 7078, "t": 148, "f": 40}], "t1": [], "nf": [{"d": "AEKLF", "p": 6500, "t": 50, "f": 40}]}}}}, {"vvd": "MZBG2648W", "wk": "WK50", "date": "12-05", "pols": {"CNSHA": {"fak_pct": 100.0, "fak_teu": 16.0, "fak_price": 5888, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 5888, "t": 16, "f": 40}], "t1": [], "nf": []}}, "CNNGB": {"fak_pct": 0.0, "fak_teu": 0.0, "fak_price": null, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 100.0, "nf_teu": 27.0, "nf_price": 6089, "pend_teu": 0.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [], "t1": [], "nf": [{"d": "AEKLF", "p": 6089, "t": 27, "f": 40}]}}, "CNSHK": {"fak_pct": 100.0, "fak_teu": 32.0, "fak_price": 7200, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 7200, "t": 32, "f": 40}], "t1": [], "nf": []}}}}, {"vvd": "H7282649W", "wk": "WK51", "date": "12-22", "pols": {"CNNGB": {"fak_pct": 6.5, "fak_teu": 26.0, "fak_price": 7400, "t1_pct": 46.4, "t1_teu": 187.0, "t1_price": 7245, "nf_pct": 47.1, "nf_teu": 190.0, "nf_price": 6500, "pend_teu": 0.0, "fak_list": 7400, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 7400, "t": 26, "f": 40}], "t1": [{"d": "AEKLF", "p": 7245, "t": 187, "f": 40}], "nf": [{"d": "AEKLF", "p": 6500, "t": 190, "f": 40}]}}, "CNSHK": {"fak_pct": 31.2, "fak_teu": 117.0, "fak_price": 7109, "t1_pct": 36.0, "t1_teu": 135.0, "t1_price": 7063, "nf_pct": 25.6, "nf_teu": 96.0, "nf_price": 7000, "pend_teu": 27.0, "fak_list": 7200, "fak_list_f": 40, "dels": {"fak": [{"d": "AEKLF", "p": 7109, "t": 117, "f": 40}], "t1": [{"d": "AEKLF", "p": 7063, "t": 135, "f": 40}], "nf": [{"d": "AEKLF", "p": 7000, "t": 96, "f": 40}]}}, "CNSWA": {"fak_pct": 100.0, "fak_teu": 2.0, "fak_price": 6000, "t1_pct": 0.0, "t1_teu": 0.0, "t1_price": null, "nf_pct": 0.0, "nf_teu": 0.0, "nf_price": null, "pend_teu": 0.0, "fak_list": 5500, "fak_list_f": 20, "dels": {"fak": [{"d": "AEKLF", "p": 6000, "t": 2, "f": 20}], "t1": [], "nf": []}}}}], "OVR": /*__OVR_AEKLF_S__*/{}/*__OVR_AEKLF_E__*/}];
+var W = 860, H = 410;
+var M = {top:40, right:66, bottom:56, left:62};
+var PW = W - M.left - M.right;
+var P0 = 5000, P1 = 9000;
+var groupW, yRatio = function(r){ return 330 - r * 2.8; };
+var yPrice = function(p){ return 330 - (p - P0) / (P1 - P0) * 280; };
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  var e = document.createElementNS(NS, tag);
+  for(var k in attrs) e.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function renderChart(V){
+  var DATA = V.DATA, HEAT = V.HEAT;
+  groupW = PW / DATA.weeks.length;
+  var plot = document.getElementById("chartPlot_" + V.key);
+  plot.innerHTML = "";
+  var hasAny = false;
+  DATA.weeks.forEach(function(w){ if(w.vvds.length) hasAny = true; });
+  document.getElementById("dataHint_" + V.key).style.display = hasAny ? "none" : "block";
+  var i, j;
+  var gridPs = [5000,6000,7000,8000,9000];
+  var gridYs = gridPs.map(yPrice);
+  for(i=0;i<gridYs.length;i++){
+    el("line",{x1:M.left,y1:gridYs[i],x2:M.left+PW,y2:gridYs[i],stroke:"#e3e9f2","stroke-width":1},plot);
+  }
+  var fakYs = [50,120,190,260,330], fakLs = ["100%","75%","50%","25%","0%"];
+  for(i=0;i<fakYs.length;i++){
+    el("text",{x:M.left-8,y:fakYs[i]+4,"text-anchor":"end","font-size":11,fill:"#6b7a90"},plot).textContent=fakLs[i];
+  }
+  for(i=0;i<gridYs.length;i++){
+    el("text",{x:M.left+PW+8,y:gridYs[i]+4,"text-anchor":"start","font-size":11,fill:"#6b7a90"},plot).textContent="$"+gridPs[i].toLocaleString();
+  }
+  el("text",{x:14,y:40,"font-size":11,fill:"#6b7a90"},plot).textContent="FAK Ratio";
+  el("text",{x:M.left+PW+62,y:40,"font-size":11,fill:"#6b7a90","text-anchor":"end"},plot).textContent="USD/40'";
+  var vvdTeu = {};
+  HEAT.forEach(function(h){
+    var tot = 0;
+    for(var pol in h.pols){
+      var dd = h.pols[pol];
+      tot += (dd.fak_teu||0)+(dd.t1_teu||0)+(dd.nf_teu||0)+(dd.pend_teu||0);
+    }
+    vvdTeu[h.vvd] = Math.round(tot);
+  });
+  var tipG = el("g",{style:"opacity:0;pointer-events:none;transition:opacity .15s"},plot);
+  var TH = 106, TW = 188;
+  var tipBg = el("rect",{x:0,y:0,width:TW,height:TH,rx:8,fill:"#1f2a3d",opacity:.96},tipG);
+  var tipBar = el("rect",{x:0,y:0,width:4,height:TH,rx:2,fill:"#1d5fc0"},tipG);
+  var tipVvd = el("text",{x:14,y:19,"font-size":11.5,fill:"#fff","font-weight":700},tipG);
+  var tipFak = el("text",{x:14,y:38,"font-size":11.5,fill:"#8ec5ff"},tipG);
+  var tipDeal = el("text",{x:14,y:57,"font-size":11.5,fill:"#8ed4a8"},tipG);
+  var tipT1 = el("text",{x:14,y:76,"font-size":11.5,fill:"#f7c08a"},tipG);
+  var tipTeu = el("text",{x:14,y:95,"font-size":11.5,fill:"#cfe0f5"},tipG);
+  DATA.weeks.forEach(function(w,wi){
+    var gx = M.left + wi*groupW, n = w.vvds.length, slots = [];
+    for(j=0;j<n;j++) slots.push(gx + 20 + (j+1)*((groupW-40)/(n+1)));
+    el("text",{x:gx+groupW/2,y:H-14,"text-anchor":"middle","font-size":14,fill:"#0f2f6b","font-weight":700},plot).textContent=w.wk;
+    if(n===0) el("text",{x:gx+groupW/2,y:190,"text-anchor":"middle","font-size":12,fill:"#b9c3d4","font-weight":600},plot).textContent="Data to be filled";
+    var v = w.vvds;
+    for(j=0;j<n;j++){
+      var vvd = v[j], x = slots[j], bw = Math.min(44,(groupW-40)/(n+1)*0.55);
+      var yTop = yRatio(vvd.ratio);
+      var bar = el("rect",{x:x-bw/2,y:yTop,width:bw,height:330-yTop,fill:"#c9d9f0",stroke:"#a9c2e4",style:"cursor:pointer;transition:fill .15s"},plot);
+      el("text",{x:x,y:yTop-6,"text-anchor":"middle","font-size":10,fill:"#0f2f6b","font-weight":700},plot).textContent=Math.round(vvd.ratio)+"%";
+      var lab = vvd.vvd.substr(0,4)+vvd.vvd.substr(6);
+      el("text",{x:x,y:343,"text-anchor":"end","font-size":9,fill:"#1f2a3d","font-weight":600,transform:"rotate(-45, "+x+", 343)"},plot).textContent=lab;
+      (function(pt,b){
+        b.addEventListener("mouseenter",function(){
+          b.setAttribute("fill","#9ab8e8");
+          tipVvd.textContent = pt.wk+" "+pt.vvd;
+          tipFak.textContent = "FAK: "+fmt$(pt.fak);
+          tipDeal.textContent = "Deal: "+fmt$(pt.oft);
+          tipT1.textContent = "T1: "+(pt.t1==null?"\u2014":fmt$(pt.t1));
+          tipTeu.textContent = "Volume: "+(pt.teu||0).toLocaleString()+" TEU";
+          var tx = pt.x+10, ty = pt.yTop-TH-8;
+          if(tx+TW > M.left+PW) tx = pt.x-TW-10;
+          if(ty < M.top) ty = pt.yTop+12;
+          tipBg.setAttribute("x",tx); tipBg.setAttribute("y",ty);
+          tipBar.setAttribute("x",tx); tipBar.setAttribute("y",ty);
+          tipVvd.setAttribute("x",tx+14); tipVvd.setAttribute("y",ty+19);
+          tipFak.setAttribute("x",tx+14); tipFak.setAttribute("y",ty+38);
+          tipDeal.setAttribute("x",tx+14); tipDeal.setAttribute("y",ty+57);
+          tipT1.setAttribute("x",tx+14); tipT1.setAttribute("y",ty+76);
+          tipTeu.setAttribute("x",tx+14); tipTeu.setAttribute("y",ty+95);
+          tipG.style.opacity = 1;
+        });
+        b.addEventListener("mouseleave",function(){ b.setAttribute("fill","#c9d9f0"); tipG.style.opacity=0; });
+      })({wk:w.wk,vvd:vvd.vvd,ratio:vvd.ratio,fak:vvd.fak,oft:vvd.oft,t1:vvd.t1,teu:vvdTeu[vvd.vvd]||0,x:x,yTop:yTop},bar);
+    }
+  });
+  var series = [{key:"fak",color:"#1d5fc0"},{key:"oft",color:"#2e9e5b"},{key:"t1",color:"#f0932b"}];
+  series.forEach(function(s){
+    var pts = [];
+    DATA.weeks.forEach(function(w,wi){
+      var gx = M.left+wi*groupW, vv = w.vvds;
+      for(j=0;j<vv.length;j++){
+        var x = gx+20+(j+1)*((groupW-40)/(vv.length+1)), p = vv[j][s.key];
+        if(p==null) continue;
+        pts.push([x,yPrice(p)]);
+      }
+    });
+    if(!pts.length) return;
+    var dd = pts.map(function(pt,i){return (i?"L":"M")+pt[0].toFixed(1)+","+pt[1].toFixed(1);}).join(" ");
+    el("path",{d:dd,fill:"none",stroke:s.color,"stroke-width":2.5},plot);
+    pts.forEach(function(pt){ el("circle",{cx:pt[0],cy:pt[1],r:4,fill:s.color,stroke:"#fff","stroke-width":1.5},plot); });
+  });
+  if(!hasAny) el("text",{x:M.left+PW/2,y:190,"text-anchor":"middle","font-size":15,fill:"#8a6420","font-weight":600},plot).textContent="Data to be filled";
+  plot.appendChild(tipG);
+}
+
+var fmt$ = function(v){ return (v==null)?"\u2014":"$"+Math.round(v).toLocaleString(); };
+var fmtDel = function(x){ return fmt$(x.p)+(x.f===20?" (20')":""); };
+function delRows(arr){
+  if(!arr||!arr.length) return "";
+  var s="";
+  arr.forEach(function(x){ s += '<div class="dl">'+fmtDel(x)+' \u00b7 '+x.t+'T</div>'; });
+  return s;
+}
+var heatBg = function(r){ return r>=80?"#2E7D32":r>=60?"#66BB6A":r>=40?"#FFA726":r>=20?"#FF7043":"#f44336"; };
+var POL_ORDER = ['CNTAO','CNDAL','CNSHA','CNNGB','CNSHK','CNSWA','CNNAS','CNXMN','CNQZH'];
+function renderHeat(V){
+  var HEAT = V.HEAT;
+  var tot = {};
+  HEAT.forEach(function(h){ Object.keys(h.pols).forEach(function(p){ var dd=h.pols[p]; tot[p]=(tot[p]||0)+dd.fak_teu+dd.t1_teu+dd.nf_teu+(dd.pend_teu||0); }); });
+  var pols = POL_ORDER.filter(function(p){ return tot[p]!=null; });
+  var html = '<thead><tr><th style="width:78px">POL</th>';
+  HEAT.forEach(function(h,hi){ var _o=V.HEAT_ORIG[hi]||h;
+    html += '<th><div contenteditable="true" spellcheck="false" data-vk="'+V.key+'" data-hhi="'+hi+'" data-hfld="vvd" data-horig="'+_o.vvd+'">'+h.vvd+'</div><div class="wktag" contenteditable="true" spellcheck="false" data-vk="'+V.key+'" data-hhi="'+hi+'" data-hfld="date" data-horig="'+_o.wk+' \u00b7 '+_o.date+'">'+h.wk+' \u00b7 '+h.date+'</div></th>';
+  });
+  html += '</tr></thead><tbody>';
+  pols.forEach(function(p){
+    html += '<tr><td class="pol-cell"><div class="pname">'+p+'</div></td>';
+    HEAT.forEach(function(h){
+      var dd = h.pols[p];
+      if(!dd){ html += '<td class="hcell empty">\u2014</td>'; return; }
+      var bg = heatBg((dd.fak_pct||0)+(dd.t1_pct||0));
+      var l1 = 'FAK '+dd.fak_pct.toFixed(1)+'%';
+      if(dd.fak_teu>0) l1 += ' \u00b7 '+Math.round(dd.fak_teu)+'T';
+      html += '<td class="hcell" style="background:'+bg+'"><div class="l1">'+l1+'</div>';
+      if(dd.dels && dd.dels.fak && dd.dels.fak.length) html += delRows(dd.dels.fak);
+      else if(dd.fak_list!=null) html += '<div class="dl">'+fmt$(dd.fak_list)+(dd.fak_list_f===20?" (20')":"")+' \u00b7 list</div>';
+      if(dd.t1_teu>0){
+        html += '<div class="l2">T1 '+dd.t1_pct.toFixed(1)+'% \u00b7 '+Math.round(dd.t1_teu)+'T</div>';
+        if(dd.dels && dd.dels.t1) html += delRows(dd.dels.t1);
+      }
+      if(dd.nf_teu>0){
+        html += '<div class="l3">SPOT '+dd.nf_pct.toFixed(1)+'% \u00b7 '+Math.round(dd.nf_teu)+'T</div>';
+        if(dd.dels && dd.dels.nf) html += delRows(dd.dels.nf);
+      }
+      html += '</td>';
+    });
+    html += '</tr>';
+  });
+  html += '</tbody>';
+  document.getElementById("heatTable_"+V.key).innerHTML = html;
+}
+
+function heatKey(V){ return "me-drr:"+(location.pathname.split("/").pop()||"index.html")+":"+FILE_VER+":"+V.key; }
+function applyHeatOvr(V,o){
+  V.HEAT.forEach(function(h,i){ var r=o[i]; if(!r) return;
+    if(r.vvd!=null) h.vvd=r.vvd;
+    if(r.date!=null){ var p=String(r.date).split("\u00b7"); if(p.length===2){h.wk=p[0].trim();h.date=p[1].trim();} else h.date=String(r.date).trim(); }
+  });
+}
+function collectHeatOvr(V){
+  var o={};
+  Array.prototype.slice.call(document.querySelectorAll("#heatTable_"+V.key+" thead [data-hhi]")).forEach(function(n){
+    var i=n.getAttribute("data-hhi"), t=n.textContent.trim(), orig=n.getAttribute("data-horig")||"";
+    o[i]=o[i]||{}; o[i][n.getAttribute("data-hfld")]=(t&&t!==orig)?t:null;
+  });
+  Object.keys(o).forEach(function(i){ if(o[i].vvd==null&&o[i].date==null) delete o[i]; });
+  return o;
+}
+
+/* ===== Edit persistence ===== */
+var _discarding = false;
+var SAVE_KEY = "me-drr:"+(location.pathname.split("/").pop()||"index.html")+":"+(document.body.getAttribute("data-ver")||"");
+var FILE_VER = document.body.getAttribute("data-ver")||"";
+function _edNodes(){ return Array.prototype.slice.call(document.querySelectorAll("[contenteditable]")); }
+function _setStatus(msg){ var st=document.getElementById("saveStatus"); if(st) st.textContent=msg||""; }
+function saveEdits(){
+  try{
+    VIEWS.forEach(function(V){ V.OVR=collectHeatOvr(V); localStorage.setItem(heatKey(V),JSON.stringify(V.OVR)); });
+    localStorage.setItem(SAVE_KEY,JSON.stringify({ver:FILE_VER,cells:_edNodes().map(function(n){return n.innerHTML;})}));
+    var t=new Date();
+    _setStatus("\u2713 \u5df2\u81ea\u52a8\u4fdd\u5b58 "+("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2)+"\uff08\u6d4f\u89c8\u5668\u672c\u5730\uff1b\u5bfc\u51fa\u540e\u624d\u5199\u5165\u6587\u4ef6\uff09");
+  }catch(e){}
+}
+function restoreEdits(){
+  var raw=null; try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){ return false; }
+  if(!raw) return false;
+  try{
+    var dd=JSON.parse(raw), nodes=_edNodes();
+    if(!dd||!dd.cells||dd.cells.length!==nodes.length) return false;
+    if(dd.ver!==FILE_VER) return false;
+    nodes.forEach(function(n,i){ n.innerHTML=dd.cells[i]; });
+    return true;
+  }catch(e){ return false; }
+}
+function exportHTML(){
+  _setStatus("");
+  try{ VIEWS.forEach(function(V){ V.OVR=collectHeatOvr(V); localStorage.setItem(heatKey(V),JSON.stringify(V.OVR)); }); }catch(e){}
+  var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+  VIEWS.forEach(function(V){
+    var s="/*__OVR_"+V.key+"_S__*/", e="/*__OVR_"+V.key+"_E__*/";
+    var si=html.indexOf(s), ei=html.indexOf(e);
+    if(si>=0&&ei>si) html=html.slice(0,si)+s+JSON.stringify(V.OVR)+html.slice(ei);
+  });
+  var name=location.pathname.split("/").pop()||"me-drr.html";
+  var done=function(){ _setStatus("\u2713 \u5df2\u5bfc\u51fa\uff1a"+name+"\uff08\u7528\u5b83\u8986\u76d6\u539f\u6587\u4ef6\u5373\u5b8c\u6210\u4fdd\u5b58\uff09"); };
+  if(window.showSaveFilePicker){
+    window.showSaveFilePicker({suggestedName:name,types:[{description:"HTML",accept:{"text/html":[".html"]}}]})
+      .then(function(h){return h.createWritable().then(function(w){w.write(new Blob([html],{type:"text/html;charset=utf-8"}));return w.close();});})
+      .then(done).catch(function(){_setStatus("\u5df2\u53d6\u6d88\u5bfc\u51fa");});
+  } else {
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+    a.download=name; document.body.appendChild(a); a.click(); document.body.removeChild(a); done();
+  }
+  saveEdits();
+}
+function resetEdits(){
+  if(!confirm("\u4e22\u5f03\u6d4f\u89c8\u5668\u672c\u5730\u7684\u4fee\u6539\uff0c\u6062\u590d\u4e3a\u6587\u4ef6\u5f53\u524d\u5185\u5bb9\uff1f\uff08\u539f\u6587\u4ef6\u4e0d\u53d7\u5f71\u54cd\uff09")) return;
+  _discarding=true;
+  try{ localStorage.removeItem(SAVE_KEY); VIEWS.forEach(function(V){localStorage.removeItem(heatKey(V));}); }catch(e){}
+  location.reload();
+}
+var _saveTimer=null;
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t&&t.getAttribute&&t.getAttribute("contenteditable")==="true"){
+    clearTimeout(_saveTimer); _saveTimer=setTimeout(function(){saveEdits();},400);
+  }
+});
+window.addEventListener("beforeunload",function(){ if(!_discarding) saveEdits(); });
+
+/* ===== init ===== */
+VIEWS.forEach(function(V){
+  V.HEAT_ORIG=JSON.parse(JSON.stringify(V.HEAT));
+  var ovr=null; try{ ovr=JSON.parse(localStorage.getItem(heatKey(V))||"null"); }catch(e){}
+  V.OVR=ovr||V.OVR||{};
+  applyHeatOvr(V,V.OVR);
+  V.HEAT_ORIG=JSON.parse(JSON.stringify(V.HEAT));
+  renderChart(V); renderHeat(V);
+});
+if(restoreEdits()) _setStatus("\u21a9 \u5df2\u6062\u590d\u4e0a\u6b21\u672a\u5bfc\u51fa\u7684\u6d4f\u89c8\u5668\u4fee\u6539\uff08\u5982\u4e0d\u9700\u8981\u8bf7\u70b9 Reset to File\uff09");
+
+</script>
+</body></html>
