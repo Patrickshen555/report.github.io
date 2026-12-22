@@ -322,6 +322,12 @@ const FALLBACK_DATA = {
       { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null,null], ["AEKLF&AEASJ",null,6,null,null]] }
     ]
   },
+  "MYTJ2650W": {
+    total: { alloc:150, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNAS", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
+    ]
+  },
   "SDHQ2649W": {
     total: { alloc:350, aej:155, aek:95, asj:67, oth:0 },
     ports: [
@@ -363,7 +369,7 @@ const FALLBACK_DATA = {
     ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-22 09:16", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-22 11:23", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -422,6 +428,12 @@ let FALLBACK_FIRST = {
     total: { alloc:12, aej:6, aek:6, asj:0, oth:0 },
     ports: [
       { pol:"CNNGB", alloc:12.0, aA:6.0, aK:6.0, rows:[["AEJEA",6,null,null,null], ["AEKLF&AEASJ",null,6,null,null]] }
+    ]
+  },
+  "MYTJ2650W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
     ]
   },
   "SDHQ2649W": {
