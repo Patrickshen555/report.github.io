@@ -375,9 +375,30 @@ const FALLBACK_DATA = {
       { pol:"CNTAO", alloc:150.0, aA:75.0, aK:75.0, rows:[] },
       { pol:"CNSHA", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
     ]
+  },
+  "BIBK2701W": {
+    total: { alloc:150, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNAS", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
+    ]
+  },
+  "LION2701W": {
+    total: { alloc:645, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:162.0, aA:80.0, aK:82.0, rows:[] },
+      { pol:"CNNGB", alloc:161.0, aA:80.0, aK:81.0, rows:[] },
+      { pol:"CNSHK", alloc:161.0, aA:80.0, aK:81.0, rows:[] },
+      { pol:"CNNAS", alloc:161.0, aA:80.0, aK:81.0, rows:[] }
+    ]
+  },
+  "THMY2701W": {
+    total: { alloc:150, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:150.0, aA:75.0, aK:75.0, rows:[] }
+    ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-29 09:10", "cls": "SUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-29 09:25", "cls": "SUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -490,6 +511,27 @@ let FALLBACK_FIRST = {
     ports: [
       { pol:"CNTAO", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNSHA", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "BIBK2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "LION2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "THMY2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
 };;

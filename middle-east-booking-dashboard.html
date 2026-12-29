@@ -407,9 +407,38 @@ const FALLBACK_DATA = {
     ports: [
       { pol:"CNXGG", alloc:100.0, aA:50.0, aK:50.0, rows:[] }
     ]
+  },
+  "BIBK2701W": {
+    total: { alloc:1798, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:400.0, aA:200.0, aK:200.0, rows:[] },
+      { pol:"CNNAS", alloc:1229.0, aA:614.0, aK:615.0, rows:[] },
+      { pol:"JP", alloc:169.0, aA:100.0, aK:69.0, rows:[] }
+    ]
+  },
+  "LION2701W": {
+    total: { alloc:5803, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:1315.0, aA:636.0, aK:679.0, rows:[] },
+      { pol:"CNNGB", alloc:1313.0, aA:636.0, aK:677.0, rows:[] },
+      { pol:"CNSHK", alloc:1313.0, aA:636.0, aK:677.0, rows:[] },
+      { pol:"CNNAS", alloc:1313.0, aA:636.0, aK:677.0, rows:[] },
+      { pol:"CNXGG", alloc:79.0, aA:50.0, aK:29.0, rows:[] },
+      { pol:"VNHPH", alloc:188.0, aA:173.0, aK:15.0, rows:[] },
+      { pol:"JP", alloc:70.0, aA:19.0, aK:51.0, rows:[] },
+      { pol:"TW", alloc:212.0, aA:104.0, aK:108.0, rows:[] }
+    ]
+  },
+  "THMY2701W": {
+    total: { alloc:1400, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:1144.0, aA:572.0, aK:572.0, rows:[] },
+      { pol:"CNXMN", alloc:200.0, aA:100.0, aK:100.0, rows:[] },
+      { pol:"CNXGG", alloc:56.0, aA:28.0, aK:28.0, rows:[] }
+    ]
   }
 };
-window.DASHBOARD_META = {"generatedAt": "2026-12-29 09:10", "cls": "CUL"};
+window.DASHBOARD_META = {"generatedAt": "2026-12-29 09:25", "cls": "CUL"};
 
 // 数据源优先级：OPS 自动抓取（Dashboard/dashboard_data.js） > 内置手工数据（FALLBACK_DATA）
 // 头程船视角：外部 js 的 window.DASHBOARD_BOOKING_FIRST 优先，缺省时用内联 FALLBACK_FIRST（inject 注入）
@@ -553,6 +582,35 @@ let FALLBACK_FIRST = {
   "XSAS2701S": {
     total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
     ports: [
+      { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "BIBK2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"JP", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "LION2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNTAO", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNSHK", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNNAS", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"VNHPH", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"JP", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"TW", alloc:null, aA:null, aK:null, rows:[] }
+    ]
+  },
+  "THMY2701W": {
+    total: { alloc:0, aej:0, aek:0, asj:0, oth:0 },
+    ports: [
+      { pol:"CNNGB", alloc:null, aA:null, aK:null, rows:[] },
+      { pol:"CNXMN", alloc:null, aA:null, aK:null, rows:[] },
       { pol:"CNXGG", alloc:null, aA:null, aK:null, rows:[] }
     ]
   }
